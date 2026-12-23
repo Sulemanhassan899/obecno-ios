@@ -1,0 +1,186 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ObecnoEmployee -destination "platform=iOS Simulator,id=8503BD19-AAAA-49A8-916E-BD336EDF19F1" "-only-testing:ObecnoEmployeeTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'ObecnoEmployeeTests' in project 'ObecnoEmployee'
+        ➜ Explicit dependency on target 'ObecnoEmployee' in project 'ObecnoEmployee'
+    Target 'ObecnoEmployee' in project 'ObecnoEmployee' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: c50432dd2f108281184ad7b49fae5cbb
+Build description path: /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/XCBuildData/c50432dd2f108281184ad7b49fae5cbb.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+
+CopySwiftLibs /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Frameworks --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/SystemExtensions --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.Jwk3fD/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Info.plist /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Info.plist (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-infoPlistUtility /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/assetcatalog_generated_info.plist -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Info.plist
+
+ProcessInfoPlistFile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Info.plist /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/empty-ObecnoEmployeeTests.plist (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-infoPlistUtility /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/empty-ObecnoEmployeeTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Info.plist
+
+CopySwiftLibs /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/ObecnoEmployeeTests --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Frameworks --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/PlugIns --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/SystemExtensions --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.Jwk3fD/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-12-12 00:52:43.657 xcodebuild[58960:23404269] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+Test Suite 'All tests' started at 2026-12-12 00:52:45.790.
+Test Suite 'ObecnoEmployeeTests.xctest' started at 2026-12-12 00:52:45.790.
+Test Suite 'AttendanceMonthSummaryTests' started at 2026-12-12 00:52:45.790.
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testEarlyCheckOutBeforeShiftEnd]' started.
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testEarlyCheckOutBeforeShiftEnd]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testLateCheckInAfterShiftStart]' started.
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testLateCheckInAfterShiftStart]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testSummaryCountsLateFromPunchTimesNotMissingPunches]' started.
+Test Case '-[ObecnoEmployeeTests.AttendanceMonthSummaryTests testSummaryCountsLateFromPunchTimesNotMissingPunches]' passed (0.001 seconds).
+Test Suite 'AttendanceMonthSummaryTests' passed at 2026-12-12 00:52:45.794.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'AttendancePayloadTests' started at 2026-12-12 00:52:45.794.
+Test Case '-[ObecnoEmployeeTests.AttendancePayloadTests testAPIJSONShapeMatchesFlutter]' started.
+Test Case '-[ObecnoEmployeeTests.AttendancePayloadTests testAPIJSONShapeMatchesFlutter]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.AttendancePayloadTests testDayClassificationParity]' started.
+Test Case '-[ObecnoEmployeeTests.AttendancePayloadTests testDayClassificationParity]' passed (0.001 seconds).
+Test Suite 'AttendancePayloadTests' passed at 2026-12-12 00:52:45.796.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'AuthParsingTests' started at 2026-12-12 00:52:45.796.
+Test Case '-[ObecnoEmployeeTests.AuthParsingTests testEmailExistsParsing]' started.
+Test Case '-[ObecnoEmployeeTests.AuthParsingTests testEmailExistsParsing]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.AuthParsingTests testParseLoginEnvelope]' started.
+Test Case '-[ObecnoEmployeeTests.AuthParsingTests testParseLoginEnvelope]' passed (0.002 seconds).
+Test Suite 'AuthParsingTests' passed at 2026-12-12 00:52:45.799.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'ClockSessionTests' started at 2026-12-12 00:52:45.800.
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testActionForMainTapTransitions]' started.
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testActionForMainTapTransitions]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testLocalSessionRoundTripClearsWhenNoTodayEvents]' started.
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testLocalSessionRoundTripClearsWhenNoTodayEvents]' passed (0.005 seconds).
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testTodayEventsKeepCheckedIn]' started.
+Test Case '-[ObecnoEmployeeTests.ClockSessionTests testTodayEventsKeepCheckedIn]' passed (0.002 seconds).
+Test Suite 'ClockSessionTests' passed at 2026-12-12 00:52:45.809.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'ClockToastEventTests' started at 2026-12-12 00:52:45.809.
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testErrorFlags]' started.
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testErrorFlags]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSuccessIcons]' started.
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSuccessIcons]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSuccessMessages]' started.
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSuccessMessages]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSyncMessages]' started.
+Test Case '-[ObecnoEmployeeTests.ClockToastEventTests testSyncMessages]' passed (0.001 seconds).
+Test Suite 'ClockToastEventTests' passed at 2026-12-12 00:52:45.814.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Suite 'GeofenceHelperTests' started at 2026-12-12 00:52:45.814.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testFarOutside50m]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testFarOutside50m]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testInsideDefaultRadius]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testInsideDefaultRadius]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testNearbyInside200m]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testNearbyInside200m]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testNormalizeRadiusDefaults]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testNormalizeRadiusDefaults]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownEmptyBecomesNotInRange]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownEmptyBecomesNotInRange]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownOfficeNamePassthrough]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownOfficeNamePassthrough]' passed (0.002 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownOutsideBecomesNotInRange]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOnlyKnownOutsideBecomesNotInRange]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOutsideRangeMessage]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testOutsideRangeMessage]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testParseDecimalCoordinates]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testParseDecimalCoordinates]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testParseGarbageReturnsNil]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testParseGarbageReturnsNil]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testResolvedLocationCoordsInsideOffice]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testResolvedLocationCoordsInsideOffice]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testResolvedLocationIsRawCoordinates]' started.
+Test Case '-[ObecnoEmployeeTests.GeofenceHelperTests testResolvedLocationIsRawCoordinates]' passed (0.000 seconds).
+Test Suite 'GeofenceHelperTests' passed at 2026-12-12 00:52:45.825.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.008 (0.011) seconds
+Test Suite 'LeaveStatusTests' started at 2026-12-12 00:52:45.825.
+Test Case '-[ObecnoEmployeeTests.LeaveStatusTests testParseCanon]' started.
+Test Case '-[ObecnoEmployeeTests.LeaveStatusTests testParseCanon]' passed (0.001 seconds).
+Test Suite 'LeaveStatusTests' passed at 2026-12-12 00:52:45.826.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ReminderCopyTests' started at 2026-12-12 00:52:45.826.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testBuildTimelineAttachesMissedCheckInUnderCheckInPunch]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testBuildTimelineAttachesMissedCheckInUnderCheckInPunch]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testCombineClockOntoDay]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testCombineClockOntoDay]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDisplayClockNormalizes24hTo12h]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDisplayClockNormalizes24hTo12h]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDisplayTimesHidesCheckoutWhileOpen]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDisplayTimesHidesCheckoutWhileOpen]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDurationOptionsIncludeMinuteStepsAndHours]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testDurationOptionsIncludeMinuteStepsAndHours]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testReminderLogTimelineLabels]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testReminderLogTimelineLabels]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testReminderPlanSkipsCheckOutUntilCheckedIn]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testReminderPlanSkipsCheckOutUntilCheckedIn]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testSnapDurationLegacyHours]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testSnapDurationLegacyHours]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testTimelineAssemblerFromDay]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testTimelineAssemblerFromDay]' passed (0.001 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testTitlesMatchFlutter]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testTitlesMatchFlutter]' passed (0.000 seconds).
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testWeekendGroupingCollapsesEmptyWeekend]' started.
+Test Case '-[ObecnoEmployeeTests.ReminderCopyTests testWeekendGroupingCollapsesEmptyWeekend]' passed (0.001 seconds).
+Test Suite 'ReminderCopyTests' passed at 2026-12-12 00:52:45.836.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+Test Suite 'TrustedTimeTests' started at 2026-12-12 00:52:45.836.
+Test Case '-[ObecnoEmployeeTests.TrustedTimeTests testPunchUsesMonotonicElapsed]' started.
+Test Case '-[ObecnoEmployeeTests.TrustedTimeTests testPunchUsesMonotonicElapsed]' passed (0.005 seconds).
+Test Suite 'TrustedTimeTests' passed at 2026-12-12 00:52:45.841.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'ObecnoEmployeeTests.xctest' passed at 2026-12-12 00:52:45.842.
+	 Executed 39 tests, with 0 failures (0 unexpected) in 0.037 (0.051) seconds
+Test Suite 'All tests' passed at 2026-12-12 00:52:45.842.
+	 Executed 39 tests, with 0 failures (0 unexpected) in 0.037 (0.052) seconds
+2026-12-12 00:52:45.910 xcodebuild[58960:23404269] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-12 00:52:45.910 xcodebuild[58960:23404269] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-12 00:52:46.178 xcodebuild[58960:23404269] [MT] IDETestOperationsObserverDebug: 2.624 elapsed -- Testing started completed.
+2026-12-12 00:52:46.178 xcodebuild[58960:23404269] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 00:52:46.178 xcodebuild[58960:23404269] [MT] IDETestOperationsObserverDebug: 2.624 sec, +2.624 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Logs/Test/Test-ObecnoEmployee-2026.12.12_00-52-42-+0500.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

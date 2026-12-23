@@ -1,0 +1,258 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ObecnoEmployee -destination "platform=iOS Simulator,id=8503BD19-AAAA-49A8-916E-BD336EDF19F1" "-only-testing:ObecnoEmployeeTests/LeaveStatusTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'ObecnoEmployeeTests' in project 'ObecnoEmployee'
+        ➜ Explicit dependency on target 'ObecnoEmployee' in project 'ObecnoEmployee'
+    Target 'ObecnoEmployee' in project 'ObecnoEmployee' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: be8151a360f75bcc5e581fe0bfd65c0d
+Build description path: /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/XCBuildData/be8151a360f75bcc5e581fe0bfd65c0d.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+
+MkDir /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /bin/mkdir -p /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest
+
+MkDir /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /bin/mkdir -p /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns
+
+ProcessProductPackaging "" /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "6M5WVR75SR.com.obecno.employee";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent.der (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /usr/bin/derq query -f xml -i /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent.der --raw
+
+ProcessInfoPlistFile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Info.plist /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Info.plist (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-infoPlistUtility /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/assetcatalog_generated_info.plist -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Info.plist
+
+Ld /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib normal (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -Os -Xlinker -no_warn_duplicate_libraries -L/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -filelist /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.LinkFileList -install_name @rpath/ObecnoEmployee.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib
+
+SwiftDriver ObecnoEmployeeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ObecnoEmployeeTests -Onone @/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -swift-version 5 -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-Swift.h -working-directory /Users/hassan/Downloads/obecno/obecno-ios-employee -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ LeaveStatusTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift:31:38: error: call to main actor-isolated static method 'parseLeaves' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 13 |     }
+ 14 | 
+ 15 |     func testParseLeavesEnrichedFields() {
+    |          `- note: add '@MainActor' to make instance method 'testParseLeavesEnrichedFields()' part of global actor 'MainActor'
+ 16 |         let json: [String: Any] = [
+ 17 |             "data": [
+    :
+ 29 |             ],
+ 30 |         ]
+ 31 |         let leaves = LeavesViewModel.parseLeaves(json)
+    |                                      `- error: call to main actor-isolated static method 'parseLeaves' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 32 |         XCTAssertEqual(leaves.count, 1)
+ 33 |         XCTAssertEqual(leaves[0].typeId, "type_casual")
+
+ObecnoEmployee.LeavesViewModel.parseLeaves:2:33: note: calls to static method 'parseLeaves' from outside of its actor context are implicitly asynchronous
+1 | class LeavesViewModel {
+2 | @MainActor internal static func parseLeaves(_ json: [String : Any]) -> [ObecnoEmployee.LeaveRequest]}
+  |                                 `- note: calls to static method 'parseLeaves' from outside of its actor context are implicitly asynchronous
+3 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift:61:37: error: call to main actor-isolated static method 'parseTypes' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 40 |     }
+ 41 | 
+ 42 |     func testParseTypesAndBalancesSummary() {
+    |          `- note: add '@MainActor' to make instance method 'testParseTypesAndBalancesSummary()' part of global actor 'MainActor'
+ 43 |         let json: [String: Any] = [
+ 44 |             "data": [
+    :
+ 59 |             ],
+ 60 |         ]
+ 61 |         let types = LeavesViewModel.parseTypes(json)
+    |                                     `- error: call to main actor-isolated static method 'parseTypes' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 62 |         XCTAssertEqual(types.count, 2)
+ 63 |         XCTAssertEqual(types[0].available, 8)
+
+ObecnoEmployee.LeavesViewModel.parseTypes:2:33: note: calls to static method 'parseTypes' from outside of its actor context are implicitly asynchronous
+1 | class LeavesViewModel {
+2 | @MainActor internal static func parseTypes(_ json: [String : Any]) -> [ObecnoEmployee.LeaveType]}
+  |                                 `- note: calls to static method 'parseTypes' from outside of its actor context are implicitly asynchronous
+3 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift:87:36: error: call to main actor-isolated static method 'applyBody(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 73 |     }
+ 74 | 
+ 75 |     func testApplyBodyDualDateKeys() {
+    |          `- note: add '@MainActor' to make instance method 'testApplyBodyDualDateKeys()' part of global actor 'MainActor'
+ 76 |         let draft = LeaveApplyDraft(
+ 77 |             localId: "local_1",
+    :
+ 85 |             documentName: "doc.pdf"
+ 86 |         )
+ 87 |         let body = LeavesViewModel.applyBody(from: draft)
+    |                                    `- error: call to main actor-isolated static method 'applyBody(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 88 |         XCTAssertEqual(body["from_date"] as? String, "2026-05-01")
+ 89 |         XCTAssertEqual(body["to_date"] as? String, "2026-05-02")
+
+ObecnoEmployee.LeavesViewModel.applyBody:2:33: note: calls to static method 'applyBody(from:)' from outside of its actor context are implicitly asynchronous
+1 | class LeavesViewModel {
+2 | @MainActor internal static func applyBody(from draft: ObecnoEmployee.LeaveApplyDraft) -> [String : Any]}
+  |                                 `- note: calls to static method 'applyBody(from:)' from outside of its actor context are implicitly asynchronous
+3 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift:102:40: error: call to main actor-isolated static method 'parseHolidays' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 94 |     }
+ 95 | 
+ 96 |     func testParseHolidaysObjects() {
+    |          `- note: add '@MainActor' to make instance method 'testParseHolidaysObjects()' part of global actor 'MainActor'
+ 97 |         let json: [String: Any] = [
+ 98 |             "data": [
+    :
+100 |             ],
+101 |         ]
+102 |         let holidays = LeavesViewModel.parseHolidays(json)
+    |                                        `- error: call to main actor-isolated static method 'parseHolidays' in a synchronous nonisolated context [#ActorIsolatedCall]
+103 |         XCTAssertEqual(holidays.count, 1)
+104 |         XCTAssertEqual(holidays[0].name, "Christmas")
+
+ObecnoEmployee.LeavesViewModel.parseHolidays:2:33: note: calls to static method 'parseHolidays' from outside of its actor context are implicitly asynchronous
+1 | class LeavesViewModel {
+2 | @MainActor internal static func parseHolidays(_ json: [String : Any]) -> [ObecnoEmployee.LeaveHoliday]}
+  |                                 `- note: calls to static method 'parseHolidays' from outside of its actor context are implicitly asynchronous
+3 | 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+Failed frontend command:
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeaveStatusTests.swift
+
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AttendancePayloadTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AuthParsingTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/GeofenceHelperTests.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/TrustedTimeTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockToastEventTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockSessionTests.swift -emit-dependencies-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.d -emit-const-values-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.swiftconstvalues -emit-reference-dependencies-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.swiftdeps -serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.dia -target arm64-apple-ios17.0-simulator -disable-cross-import-overlay-search -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hassan/Downloads/obecno/obecno-ios-employee -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hassan/Downloads/obecno/obecno-ios-employee -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources -no-auto-bridging-header-chaining -module-name ObecnoEmployeeTests -const-gather-protocols-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.1-simulator -target-sdk-version 27.1 -target-sdk-name iphonesimulator27.1 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.o -debug-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests.swiftmodule -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/LeaveStatusTests.o -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -index-system-modules
+SwiftCompile normal arm64 Compiling\ AuthParsingTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AuthParsingTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AuthParsingTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AuthParsingTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ObecnoEmployeeTests (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    
+
+SwiftCompile normal arm64 Compiling\ GeofenceHelperTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/GeofenceHelperTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/GeofenceHelperTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile GeofenceHelperTests.swift
+
+SwiftCompile normal arm64 Compiling\ AttendancePayloadTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AttendancePayloadTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AttendancePayloadTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendancePayloadTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClockToastEventTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockToastEventTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockToastEventTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockToastEventTests.swift
+
+SwiftCompile normal arm64 Compiling\ TrustedTimeTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/TrustedTimeTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/TrustedTimeTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile TrustedTimeTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClockSessionTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockSessionTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/ClockSessionTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockSessionTests.swift
+
+ConstructStubExecutorLinkFileList /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-ExecutorLinkFileList-normal-arm64.txt (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    construct-stub-executor-link-file-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+Ld /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee normal (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -Os -Xlinker -no_warn_duplicate_libraries -L/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.app-Simulated.xcent.der /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee
+
+ExtractAppIntentsMetadata (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.Jwk3fD/Metal.xctoolchain --module-name ObecnoEmployee --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.obecno.employee --output /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee --dependency-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_dependency_info.dat --stringsdata-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.SwiftFileList --metadata-file-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.DependencyMetadataFileList --static-metadata-file-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee.DependencyStaticMetadataFileList --swift-const-vals-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-12 02:18:54.989 appintentsmetadataprocessor[90040:23614199] Starting appintentsmetadataprocessor export
+2026-12-12 02:18:54.996 appintentsmetadataprocessor[90040:23614199] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/ObecnoEmployee.debug.dylib --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Frameworks --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/SystemExtensions --scan-folder /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.Jwk3fD/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Info.plist /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/empty-ObecnoEmployeeTests.plist (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-infoPlistUtility /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/empty-ObecnoEmployeeTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PlugIns/ObecnoEmployeeTests.xctest/Info.plist
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Logs/Test/Test-ObecnoEmployee-2026.12.12_02-18-53-+0500.xcresult
+
+Testing failed:
+	Call to main actor-isolated static method 'parseLeaves' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'parseTypes' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'applyBody(from:)' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'parseHolidays' in a synchronous nonisolated context
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+	SwiftCompile normal arm64 Compiling\ LeaveStatusTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/LeaveStatusTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+	Testing project ObecnoEmployee with scheme ObecnoEmployee
+(3 failures)

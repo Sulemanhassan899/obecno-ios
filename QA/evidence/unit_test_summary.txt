@@ -1,0 +1,13 @@
+ObecnoEmployeeTests — 2026-12-10
+Destination: iPhone 17 Pro (iOS 26.5 Simulator)
+Result: TEST SUCCEEDED
+
+Executed 9 tests, with 0 failures:
+- AttendancePayloadTests (2)
+- AuthParsingTests (2)
+- GeofenceHelperTests (3)
+- LeaveStatusTests (1)
+- TrustedTimeTests (1)
+
+Full log: QA/evidence/test_log.txt
+Build: QA/evidence/build_log.txt (BUILD SUCCEEDED)

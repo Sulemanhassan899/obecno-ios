@@ -1,0 +1,488 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ObecnoEmployee -destination "platform=iOS Simulator,id=8503BD19-AAAA-49A8-916E-BD336EDF19F1" "-only-testing:ObecnoEmployeeTests/LeaveStatusTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'ObecnoEmployeeTests' in project 'ObecnoEmployee'
+        ➜ Explicit dependency on target 'ObecnoEmployee' in project 'ObecnoEmployee'
+    Target 'ObecnoEmployee' in project 'ObecnoEmployee' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+
+SwiftDriver ObecnoEmployee normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ObecnoEmployee -Onone @/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -swift-version 5 -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-Swift.h -working-directory /Users/hassan/Downloads/obecno/obecno-ios-employee -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ObecnoEmployee (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    
+
+SwiftCompile normal arm64 Compiling\ AttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceDetailsSheet.swift
+
+SwiftCompile normal arm64 Compiling\ LeavesScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeavesScreens.swift
+
+SwiftCompile normal arm64 Compiling\ AttendanceScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceScreen.swift
+
+SwiftCompile normal arm64 Compiling\ ClockScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockScreen.swift
+
+SwiftCompile normal arm64 Compiling\ AlertsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AlertsScreen.swift
+
+SwiftCompile normal arm64 Compiling\ MoreScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile MoreScreens.swift
+
+SwiftCompile normal arm64 Compiling\ AttendanceStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:96:34: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 94 |         client: APIClient = .shared,
+ 95 |         store: AttendanceOfflineStore = .shared,
+ 96 |         prefs: AppPreferences = .shared,
+    |                                  `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 97 |         now: Date = Date()
+ 98 |     ) {
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift:20:16: note: static property declared here
+18 | @MainActor
+19 | final class AppPreferences {
+20 |     static let shared = AppPreferences()
+   |                `- note: static property declared here
+21 |     private let defaults = UserDefaults.standard
+22 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:340:9: error: call to main actor-isolated static method 'extractDayMaps(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+338 |     /// Flutter `getAttendance` history payload — punches live here, not on `/employee/calendar`.
+339 |     nonisolated static func parseHistoryDays(from json: [String: Any]) -> [AttendanceDay] {
+340 |         extractDayMaps(from: json).compactMap { item -> AttendanceDay? in
+    |         `- error: call to main actor-isolated static method 'extractDayMaps(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+341 |             guard let date = extractDateString(from: item) else { return nil }
+342 | 
+    :
+496 |     }
+497 | 
+498 |     private static func extractDayMaps(from json: [String: Any]) -> [[String: Any]] {
+    |                         `- note: calls to static method 'extractDayMaps(from:)' from outside of its actor context are implicitly asynchronous
+499 |         let data = json["data"]
+500 |         if let arr = data as? [[String: Any]] { return arr }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:341:30: error: call to main actor-isolated static method 'extractDateString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+339 |     nonisolated static func parseHistoryDays(from json: [String: Any]) -> [AttendanceDay] {
+340 |         extractDayMaps(from: json).compactMap { item -> AttendanceDay? in
+341 |             guard let date = extractDateString(from: item) else { return nil }
+    |                              `- error: call to main actor-isolated static method 'extractDateString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+342 | 
+343 |             var checkIns: [(time: String, location: String?)] = []
+    :
+510 |     }
+511 | 
+512 |     private static func extractDateString(from item: [String: Any]) -> String? {
+    |                         `- note: calls to static method 'extractDateString(from:)' from outside of its actor context are implicitly asynchronous
+513 |         let raw = item["date"] ?? item["day"] ?? item["from_date"] ?? item["date_from"] ?? item["attendance_date"]
+514 |         if let s = raw as? String {
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:348:38: error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+346 |             if let details = item["attendance_details"] as? [[String: Any]] {
+347 |                 for detail in details {
+348 |                     guard let time = normalizedTime(
+    |                                      `- error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+349 |                         detail["attendance_time"] ?? detail["time"]
+350 |                     ) else { continue }
+    :
+518 |     }
+519 | 
+520 |     private static func normalizedTime(_ raw: Any?) -> String? {
+    |                         `- note: calls to static method 'normalizedTime' from outside of its actor context are implicitly asynchronous
+521 |         guard let raw else { return nil }
+522 |         let text = "\(raw)".trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:351:31: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+349 |                         detail["attendance_time"] ?? detail["time"]
+350 |                     ) else { continue }
+351 |                     let loc = nonempty(detail["current_location"] as? String)
+    |                               `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+352 |                     switch eventKind(detail["type"]) {
+353 |                     case "check in", "checkin":
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:352:28: error: call to main actor-isolated static method 'eventKind' in a synchronous nonisolated context [#ActorIsolatedCall]
+350 |                     ) else { continue }
+351 |                     let loc = nonempty(detail["current_location"] as? String)
+352 |                     switch eventKind(detail["type"]) {
+    |                            `- error: call to main actor-isolated static method 'eventKind' in a synchronous nonisolated context [#ActorIsolatedCall]
+353 |                     case "check in", "checkin":
+354 |                         checkIns.append((time, loc))
+    :
+525 |     }
+526 | 
+527 |     private static func eventKind(_ raw: Any?) -> String {
+    |                         `- note: calls to static method 'eventKind' from outside of its actor context are implicitly asynchronous
+528 |         "\(raw ?? "")"
+529 |             .trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:363:26: error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+361 |             }
+362 | 
+363 |             let flatIn = normalizedTime(
+    |                          `- error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+364 |                 item["checkin"] ?? item["check_in"] ?? item["check_in_time"] ?? item["first_check_in"]
+365 |             )
+    :
+518 |     }
+519 | 
+520 |     private static func normalizedTime(_ raw: Any?) -> String? {
+    |                         `- note: calls to static method 'normalizedTime' from outside of its actor context are implicitly asynchronous
+521 |         guard let raw else { return nil }
+522 |         let text = "\(raw)".trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:366:27: error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+364 |                 item["checkin"] ?? item["check_in"] ?? item["check_in_time"] ?? item["first_check_in"]
+365 |             )
+366 |             let flatOut = normalizedTime(
+    |                           `- error: call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context [#ActorIsolatedCall]
+367 |                 item["checkout"] ?? item["check_out"] ?? item["check_out_time"] ?? item["last_check_out"]
+368 |             )
+    :
+518 |     }
+519 | 
+520 |     private static func normalizedTime(_ raw: Any?) -> String? {
+    |                         `- note: calls to static method 'normalizedTime' from outside of its actor context are implicitly asynchronous
+521 |         guard let raw else { return nil }
+522 |         let text = "\(raw)".trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:369:27: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+367 |                 item["checkout"] ?? item["check_out"] ?? item["check_out_time"] ?? item["last_check_out"]
+368 |             )
+369 |             let flatLoc = nonempty(item["current_location"] as? String)
+    |                           `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+370 |             if let flatIn, !checkIns.contains(where: { sameClock($0.time, flatIn) }) {
+371 |                 checkIns.append((flatIn, flatLoc))
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:370:56: error: call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context [#ActorIsolatedCall]
+368 |             )
+369 |             let flatLoc = nonempty(item["current_location"] as? String)
+370 |             if let flatIn, !checkIns.contains(where: { sameClock($0.time, flatIn) }) {
+    |                                                        `- error: call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context [#ActorIsolatedCall]
+371 |                 checkIns.append((flatIn, flatLoc))
+372 |             }
+    :
+548 |     }
+549 | 
+550 |     private static func sameClock(_ a: String, _ b: String) -> Bool {
+    |                         `- note: calls to static method 'sameClock' from outside of its actor context are implicitly asynchronous
+551 |         clockSortKey(a) == clockSortKey(b)
+552 |     }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:373:58: error: call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context [#ActorIsolatedCall]
+371 |                 checkIns.append((flatIn, flatLoc))
+372 |             }
+373 |             if let flatOut, !checkOuts.contains(where: { sameClock($0.time, flatOut) }) {
+    |                                                          `- error: call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context [#ActorIsolatedCall]
+374 |                 checkOuts.append((flatOut, flatLoc))
+375 |             }
+    :
+548 |     }
+549 | 
+550 |     private static func sameClock(_ a: String, _ b: String) -> Bool {
+    |                         `- note: calls to static method 'sameClock' from outside of its actor context are implicitly asynchronous
+551 |         clockSortKey(a) == clockSortKey(b)
+552 |     }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:377:29: error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+375 |             }
+376 | 
+377 |             checkIns.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+    |                             `- error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+378 |             checkOuts.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+379 | 
+    :
+552 |     }
+553 | 
+554 |     private static func clockSortKey(_ raw: String) -> Int {
+    |                         `- note: calls to static method 'clockSortKey' from outside of its actor context are implicitly asynchronous
+555 |         guard let parts = MonthSummary.parseClockForSort(raw) else { return 0 }
+556 |         return parts.hour * 60 + parts.minute
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:377:53: error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+375 |             }
+376 | 
+377 |             checkIns.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+    |                                                     `- error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+378 |             checkOuts.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+379 | 
+    :
+552 |     }
+553 | 
+554 |     private static func clockSortKey(_ raw: String) -> Int {
+    |                         `- note: calls to static method 'clockSortKey' from outside of its actor context are implicitly asynchronous
+555 |         guard let parts = MonthSummary.parseClockForSort(raw) else { return 0 }
+556 |         return parts.hour * 60 + parts.minute
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:378:30: error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+376 | 
+377 |             checkIns.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+378 |             checkOuts.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+    |                              `- error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+379 | 
+380 |             let firstIn = checkIns.first
+    :
+552 |     }
+553 | 
+554 |     private static func clockSortKey(_ raw: String) -> Int {
+    |                         `- note: calls to static method 'clockSortKey' from outside of its actor context are implicitly asynchronous
+555 |         guard let parts = MonthSummary.parseClockForSort(raw) else { return 0 }
+556 |         return parts.hour * 60 + parts.minute
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:378:54: error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+376 | 
+377 |             checkIns.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+378 |             checkOuts.sort { clockSortKey($0.time) < clockSortKey($1.time) }
+    |                                                      `- error: call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context [#ActorIsolatedCall]
+379 | 
+380 |             let firstIn = checkIns.first
+    :
+552 |     }
+553 | 
+554 |     private static func clockSortKey(_ raw: String) -> Int {
+    |                         `- note: calls to static method 'clockSortKey' from outside of its actor context are implicitly asynchronous
+555 |         guard let parts = MonthSummary.parseClockForSort(raw) else { return 0 }
+556 |         return parts.hour * 60 + parts.minute
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:382:25: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+380 |             let firstIn = checkIns.first
+381 |             let lastOut = checkOuts.last
+382 |             let inLoc = nonempty(item["check_in_location"] as? String)
+    |                         `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+383 |                 ?? nonempty(item["checkin_location"] as? String)
+384 |                 ?? firstIn?.location
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:383:20: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+381 |             let lastOut = checkOuts.last
+382 |             let inLoc = nonempty(item["check_in_location"] as? String)
+383 |                 ?? nonempty(item["checkin_location"] as? String)
+    |                    `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+384 |                 ?? firstIn?.location
+385 |             let outLoc = nonempty(item["check_out_location"] as? String)
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:385:26: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+383 |                 ?? nonempty(item["checkin_location"] as? String)
+384 |                 ?? firstIn?.location
+385 |             let outLoc = nonempty(item["check_out_location"] as? String)
+    |                          `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+386 |                 ?? nonempty(item["checkout_location"] as? String)
+387 |                 ?? lastOut?.location
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:386:20: error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+384 |                 ?? firstIn?.location
+385 |             let outLoc = nonempty(item["check_out_location"] as? String)
+386 |                 ?? nonempty(item["checkout_location"] as? String)
+    |                    `- error: call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context [#ActorIsolatedCall]
+387 |                 ?? lastOut?.location
+388 | 
+    :
+542 |     }
+543 | 
+544 |     private static func nonempty(_ raw: String?) -> String? {
+    |                         `- note: calls to static method 'nonempty' from outside of its actor context are implicitly asynchronous
+545 |         guard let raw else { return nil }
+546 |         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:391:16: error: call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context [#ActorIsolatedCall]
+389 |             let rawClass = (item["day_status"] as? String ?? item["status"] as? String ?? "").lowercased()
+390 |             var classification = DayClassification(rawValue: rawClass) ?? .unknown
+391 |             if boolValue(item["is_holiday"]) { classification = .holiday }
+    |                `- error: call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context [#ActorIsolatedCall]
+392 |             if boolValue(item["is_leave"]) { classification = .leave }
+393 | 
+    :
+533 |     }
+534 | 
+535 |     private static func boolValue(_ raw: Any?) -> Bool {
+    |                         `- note: calls to static method 'boolValue' from outside of its actor context are implicitly asynchronous
+536 |         if let b = raw as? Bool { return b }
+537 |         if let i = raw as? Int { return i == 1 }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:392:16: error: call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context [#ActorIsolatedCall]
+390 |             var classification = DayClassification(rawValue: rawClass) ?? .unknown
+391 |             if boolValue(item["is_holiday"]) { classification = .holiday }
+392 |             if boolValue(item["is_leave"]) { classification = .leave }
+    |                `- error: call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context [#ActorIsolatedCall]
+393 | 
+394 |             return AttendanceDay(
+    :
+533 |     }
+534 | 
+535 |     private static func boolValue(_ raw: Any?) -> Bool {
+    |                         `- note: calls to static method 'boolValue' from outside of its actor context are implicitly asynchronous
+536 |         if let b = raw as? Bool { return b }
+537 |         if let i = raw as? Int { return i == 1 }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:444:16: error: call to main actor-isolated static method 'isCurrentMonth' in a synchronous nonisolated context [#ActorIsolatedCall]
+442 |         let today = cal.startOfDay(for: Date())
+443 |         let monthEnd: Date = {
+444 |             if isCurrentMonth(yearMonth) {
+    |                `- error: call to main actor-isolated static method 'isCurrentMonth' in a synchronous nonisolated context [#ActorIsolatedCall]
+445 |                 return min(cal.startOfDay(for: lastOfMonth), today)
+446 |             }
+    :
+479 |     }
+480 | 
+481 |     static func isCurrentMonth(_ yearMonth: String) -> Bool {
+    |                 `- note: calls to static method 'isCurrentMonth' from outside of its actor context are implicitly asynchronous
+482 |         yearMonth == yearMonthString(from: Date())
+483 |     }
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:453:29: error: call to main actor-isolated static method 'yearMonthString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+259 |     }
+260 | 
+261 |     static func yearMonthString(from date: Date) -> String {
+    |                 `- note: calls to static method 'yearMonthString(from:)' from outside of its actor context are implicitly asynchronous
+262 |         let f = DateFormatter()
+263 |         f.locale = Locale(identifier: "en_US_POSIX")
+    :
+451 |         if let joiningDateISO,
+452 |            let joinDay = AttendanceFormatters.parseISODate(String(joiningDateISO.prefix(10))) {
+453 |             let joinMonth = yearMonthString(from: joinDay)
+    |                             `- error: call to main actor-isolated static method 'yearMonthString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+454 |             if yearMonth < joinMonth { return [] }
+455 |             let joinStart = cal.startOfDay(for: joinDay)
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:464:23: error: call to main actor-isolated static method 'dayString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+266 |     }
+267 | 
+268 |     static func dayString(from date: Date) -> String {
+    |                 `- note: calls to static method 'dayString(from:)' from outside of its actor context are implicitly asynchronous
+269 |         let f = DateFormatter()
+270 |         f.locale = Locale(identifier: "en_US_POSIX")
+    :
+462 |         var cursor = start
+463 |         while cursor <= monthEnd {
+464 |             let key = dayString(from: cursor)
+    |                       `- error: call to main actor-isolated static method 'dayString(from:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+465 |             var record = byDate[key] ?? AttendanceDay(date: key, classification: .unknown)
+466 |             let weekday = cal.component(.weekday, from: cursor)
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/SplashScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/OnboardingScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/BookDemoScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/DemoRequestSentScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginEmailScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/EnablePermissionsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppEnvironment.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppRouter.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/EmployeeTabView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/ObecnoEmployeeApp.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/RootView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoAssets.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoColors.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoComponents.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoFonts.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/GeofenceHelper.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Models/AuthModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIClient.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIConstants.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIError.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AttendanceQueueStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/KeychainStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/TokenService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthParsing.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthRepository.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/SyncService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/TrustedTime.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Join/JoinInviteService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/DeviceViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/ReminderSettings.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AppSheetChrome.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AddAttendanceSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDayOverviewSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/HolidayBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/ApplyLeaveSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveDetailSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveHistoryDatePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveStatusFilterSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveTypePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LocationSheet/LocationBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/MoreSheets/ReminderPickerSheets.swift /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/GeneratedAssetSymbols.swift -emit-dependencies-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.d -emit-const-values-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.swiftconstvalues -emit-reference-dependencies-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.swiftdeps -serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.dia -emit-localized-strings -emit-localized-strings-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64 -target arm64-apple-ios17.0-simulator -module-can-import-version DeveloperToolsSupport 24.0.24 24.0.24 -disable-cross-import-overlay-search -swift-module-cross-import UserNotifications /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/UserNotifications.swiftcrossimport/AppIntents.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hassan/Downloads/obecno/obecno-ios-employee -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hassan/Downloads/obecno/obecno-ios-employee -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources -no-auto-bridging-header-chaining -module-name ObecnoEmployee -const-gather-protocols-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.1-simulator -target-sdk-version 27.1 -target-sdk-name iphonesimulator27.1 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.o -debug-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceStore.o -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -index-system-modules
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceStore.swift
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Logs/Test/Test-ObecnoEmployee-2026.12.12_02-19-23-+0500.xcresult
+
+Testing failed:
+	Call to main actor-isolated static method 'extractDayMaps(from:)' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'extractDateString(from:)' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'eventKind' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'normalizedTime' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'sameClock' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'clockSortKey' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'nonempty' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'boolValue' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'isCurrentMonth' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'yearMonthString(from:)' in a synchronous nonisolated context
+	Call to main actor-isolated static method 'dayString(from:)' in a synchronous nonisolated context
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ AttendanceStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+	SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+	Testing project ObecnoEmployee with scheme ObecnoEmployee
+(3 failures)

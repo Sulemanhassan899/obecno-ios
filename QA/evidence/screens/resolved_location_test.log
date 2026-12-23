@@ -1,0 +1,606 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -scheme ObecnoEmployee -destination "platform=iOS Simulator,id=8503BD19-AAAA-49A8-916E-BD336EDF19F1" "-only-testing:ObecnoEmployeeTests/ResolvedLocationDisplayTests" "-only-testing:ObecnoEmployeeTests/GeofenceHelperTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'ObecnoEmployeeTests' in project 'ObecnoEmployee'
+        ➜ Explicit dependency on target 'ObecnoEmployee' in project 'ObecnoEmployee'
+    Target 'ObecnoEmployee' in project 'ObecnoEmployee' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 92e5690eb6df9640a5af4d64d9194a98
+Build description path: /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/XCBuildData/92e5690eb6df9640a5af4d64d9194a98.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache
+
+SwiftDriver ObecnoEmployee normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ObecnoEmployee -Onone @/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -swift-version 5 -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-Swift.h -working-directory /Users/hassan/Downloads/obecno/obecno-ios-employee -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ObecnoEmployee (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift:79:34: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 77 |         client: APIClient = .shared,
+ 78 |         store: AttendanceOfflineStore = .shared,
+ 79 |         prefs: AppPreferences = .shared,
+    |                                  `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 80 |         now: Date = Date()
+ 81 |     ) {
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift:20:16: note: static property declared here
+18 | @MainActor
+19 | final class AppPreferences {
+20 |     static let shared = AppPreferences()
+   |                `- note: static property declared here
+21 |     private let defaults = UserDefaults.standard
+22 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthViewModel.swift:22:34: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 20 |         repository: AuthRepository = AuthRepository(client: .shared),
+ 21 |         tokenService: TokenService = .shared,
+ 22 |         prefs: AppPreferences = .shared
+    |                                  `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+ 23 |     ) {
+ 24 |         self.repository = repository
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift:20:16: note: static property declared here
+18 | @MainActor
+19 | final class AppPreferences {
+20 |     static let shared = AppPreferences()
+   |                `- note: static property declared here
+21 |     private let defaults = UserDefaults.standard
+22 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift:132:45: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+130 |         queue: AttendanceQueueStore = .shared,
+131 |         sync: SyncService,
+132 |         locationService: LocationService = .shared,
+    |                                             `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+133 |         trustedTime: EmployeeTrustedTime,
+134 |         prefs: AppPreferences = .shared
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift:6:16: note: static property declared here
+  4 | @MainActor
+  5 | final class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
+  6 |     static let shared = LocationService()
+    |                `- note: static property declared here
+  7 | 
+  8 |     @Published private(set) var authorizationStatus: CLAuthorizationStatus
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift:134:34: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+132 |         locationService: LocationService = .shared,
+133 |         trustedTime: EmployeeTrustedTime,
+134 |         prefs: AppPreferences = .shared
+    |                                  `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+135 |     ) {
+136 |         self.client = client
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift:20:16: note: static property declared here
+18 | @MainActor
+19 | final class AppPreferences {
+20 |     static let shared = AppPreferences()
+   |                `- note: static property declared here
+21 |     private let defaults = UserDefaults.standard
+22 | 
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift:25:46: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+23 |     }
+24 | 
+25 |     init(locationService: LocationService = .shared) {
+   |                                              `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+26 |         self.locationService = locationService
+27 |         enabled = UserDefaults.standard.bool(forKey: "smart_attendance_enabled")
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift:6:16: note: static property declared here
+  4 | @MainActor
+  5 | final class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
+  6 |     static let shared = LocationService()
+    |                `- note: static property declared here
+  7 | 
+  8 |     @Published private(set) var authorizationStatus: CLAuthorizationStatus
+SwiftDriverJobDiscovery normal arm64 Emitting module for ObecnoEmployee (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftDriver\ Compilation\ Requirements ObecnoEmployee normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ObecnoEmployee -Onone @/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -swift-version 5 -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64 -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-Swift.h -working-directory /Users/hassan/Downloads/obecno/obecno-ios-employee -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftsourceinfo (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftsourceinfo /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.abi.json (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.abi.json /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftdoc (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftdoc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriver ObecnoEmployeeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ObecnoEmployeeTests -Onone @/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -swift-version 5 -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -c -j12 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/ObecnoEmployeeTests-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployeeTests.build/Objects-normal/arm64/ObecnoEmployeeTests-Swift.h -working-directory /Users/hassan/Downloads/obecno/obecno-ios-employee -experimental-emit-module-separately -disable-cmo
+
+CopyPlistFile /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app/PrivacyInfo.xcprivacy /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/PrivacyInfo.xcprivacy (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-copyPlist --convert binary1 --outdir /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/ObecnoEmployee.app -- /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Resources/PrivacyInfo.xcprivacy
+
+SwiftCompile normal arm64 Compiling\ SplashScreen.swift,\ BookDemoScreen.swift,\ DemoRequestSentScreen.swift,\ LoginEmailScreen.swift,\ LoginPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/SplashScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/BookDemoScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/DemoRequestSentScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginEmailScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginPasswordScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/SplashScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile SplashScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/BookDemoScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile BookDemoScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/DemoRequestSentScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile DemoRequestSentScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginEmailScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LoginEmailScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginPasswordScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LoginPasswordScreen.swift
+
+SwiftCompile normal arm64 Compiling\ ObecnoComponents.swift,\ ObecnoFonts.swift,\ GeofenceHelper.swift,\ LocationService.swift,\ AuthModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoComponents.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoFonts.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/GeofenceHelper.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Models/AuthModels.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoComponents.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ObecnoComponents.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoFonts.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ObecnoFonts.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/GeofenceHelper.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile GeofenceHelper.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LocationService.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Models/AuthModels.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AuthModels.swift
+
+SwiftCompile normal arm64 Compiling\ APIClient.swift,\ APIConstants.swift,\ APIError.swift,\ AppPreferences.swift,\ AttendanceQueueStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIClient.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIConstants.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIError.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AttendanceQueueStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIClient.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile APIClient.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIConstants.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile APIConstants.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIError.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile APIError.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AppPreferences.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AttendanceQueueStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceQueueStore.swift
+
+SwiftCompile normal arm64 Compiling\ EmployeeTabView.swift,\ ObecnoEmployeeApp.swift,\ RootView.swift,\ ObecnoAssets.swift,\ ObecnoColors.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/EmployeeTabView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/ObecnoEmployeeApp.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/RootView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoAssets.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoColors.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/EmployeeTabView.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile EmployeeTabView.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/ObecnoEmployeeApp.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ObecnoEmployeeApp.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/RootView.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile RootView.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoAssets.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ObecnoAssets.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoColors.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ObecnoColors.swift
+
+SwiftCompile normal arm64 Compiling\ ForgotPasswordScreen.swift,\ ForgotPasswordSheet.swift,\ EnablePermissionsScreen.swift,\ AppEnvironment.swift,\ AppRouter.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/EnablePermissionsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppEnvironment.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppRouter.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ForgotPasswordScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ForgotPasswordSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/EnablePermissionsScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile EnablePermissionsScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppEnvironment.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AppEnvironment.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppRouter.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AppRouter.swift
+
+SwiftCompile normal arm64 Compiling\ SmartAttendanceService.swift,\ AppSheetChrome.swift,\ AddAttendanceSheet.swift,\ AttendanceDayOverviewSheet.swift,\ AttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AppSheetChrome.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AddAttendanceSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDayOverviewSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift:25:46: warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+23 |     }
+24 | 
+25 |     init(locationService: LocationService = .shared) {
+   |                                              `- warning: main actor-isolated static property 'shared' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+26 |         self.locationService = locationService
+27 |         enabled = UserDefaults.standard.bool(forKey: "smart_attendance_enabled")
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift:6:16: note: static property declared here
+  4 | @MainActor
+  5 | final class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
+  6 |     static let shared = LocationService()
+    |                `- note: static property declared here
+  7 | 
+  8 |     @Published private(set) var authorizationStatus: CLAuthorizationStatus
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift:62:21: error: cannot find 'ResolvedLocationDisplay' in scope
+ 60 | 
+ 61 |     private var summaryCard: some View {
+ 62 |         let known = ResolvedLocationDisplay.knownLocations(from: env.auth.user?.locations ?? [])
+    |                     `- error: cannot find 'ResolvedLocationDisplay' in scope
+ 63 |         let selected = env.auth.selectedLocation?.name
+ 64 |         let inLoc = day.checkIn == nil
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift:66:15: error: cannot find 'ResolvedLocationDisplay' in scope
+ 64 |         let inLoc = day.checkIn == nil
+ 65 |             ? "--"
+ 66 |             : ResolvedLocationDisplay.onlyKnown(
+    |               `- error: cannot find 'ResolvedLocationDisplay' in scope
+ 67 |                 rawLocation: day.checkInLocation,
+ 68 |                 knownLocations: known,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift:73:15: error: cannot find 'ResolvedLocationDisplay' in scope
+ 71 |         let outLoc = day.checkOut == nil
+ 72 |             ? "--"
+ 73 |             : ResolvedLocationDisplay.onlyKnown(
+    |               `- error: cannot find 'ResolvedLocationDisplay' in scope
+ 74 |                 rawLocation: day.checkOutLocation,
+ 75 |                 knownLocations: known,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift:100:17: error: cannot find 'AttendanceLocationLabel' in scope
+ 98 |             // Flutter `AttendanceDetailsSheet` location row — pin stays leading on both sides.
+ 99 |             HStack {
+100 |                 AttendanceLocationLabel(
+    |                 `- error: cannot find 'AttendanceLocationLabel' in scope
+101 |                     text: inLoc,
+102 |                     isRight: false,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift:106:17: error: cannot find 'AttendanceLocationLabel' in scope
+104 |                     pinFollowsSide: false
+105 |                 )
+106 |                 AttendanceLocationLabel(
+    |                 `- error: cannot find 'AttendanceLocationLabel' in scope
+107 |                     text: outLoc,
+108 |                     isRight: true,
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/SplashScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/OnboardingScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/BookDemoScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Launch/DemoRequestSentScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginEmailScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/LoginPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/ForgotPasswordSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/EnablePermissionsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppEnvironment.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/AppRouter.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/EmployeeTabView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/ObecnoEmployeeApp.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/App/RootView.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoAssets.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoColors.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoComponents.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/DesignSystem/ObecnoFonts.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/GeofenceHelper.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Location/LocationService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Models/AuthModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIClient.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIConstants.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Networking/APIError.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AppPreferences.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/AttendanceQueueStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/KeychainStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/TokenService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthParsing.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthRepository.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/SyncService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/TrustedTime.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Join/JoinInviteService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/DeviceViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/ReminderSettings.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AppSheetChrome.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AddAttendanceSheet.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDayOverviewSheet.swift -primary-file /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/HolidayBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/ApplyLeaveSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveDetailSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveHistoryDatePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveStatusFilterSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveTypePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LocationSheet/LocationBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/MoreSheets/ReminderPickerSheets.swift /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/GeneratedAssetSymbols.swift -supplementary-output-file-map /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/supplementaryOutputs-10 -emit-localized-strings -emit-localized-strings-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64 -target arm64-apple-ios17.0-simulator -module-can-import-version DeveloperToolsSupport 24.0.24 24.0.24 -disable-cross-import-overlay-search -swift-module-cross-import UserNotifications /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/UserNotifications.swiftcrossimport/AppIntents.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -I /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -F /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator -module-cache-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hassan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hassan/Downloads/obecno/obecno-ios-employee -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hassan/Downloads/obecno/obecno-ios-employee -Xcc -ivfsstatcache -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c04435d3147121984ba087c28d913653d626.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-generated-files.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-own-target-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/ObecnoEmployee-project-headers.hmap -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources-normal/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources/arm64 -Xcc -I/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/DerivedSources -no-auto-bridging-header-chaining -module-name ObecnoEmployee -const-gather-protocols-file /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.1-simulator -target-sdk-version 27.1 -target-sdk-name iphonesimulator27.1 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/SmartAttendanceService.o -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AppSheetChrome.o -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AddAttendanceSheet.o -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceDayOverviewSheet.o -o /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceDetailsSheet.o -debug-module-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/ObecnoEmployee.swiftmodule -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/SmartAttendanceService.o -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AppSheetChrome.o -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AddAttendanceSheet.o -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceDayOverviewSheet.o -index-unit-output-path /ObecnoEmployee.build/Debug-iphonesimulator/ObecnoEmployee.build/Objects-normal/arm64/AttendanceDetailsSheet.o -index-store-path /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Index.noindex/DataStore -index-system-modules
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile SmartAttendanceService.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AppSheetChrome.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AppSheetChrome.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AddAttendanceSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AddAttendanceSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDayOverviewSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceDayOverviewSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceDetailsSheet.swift
+
+SwiftCompile normal arm64 Compiling\ ClockScreen.swift,\ ClockViewModel.swift,\ SyncService.swift,\ TrustedTime.swift,\ JoinInviteService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/SyncService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/TrustedTime.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Join/JoinInviteService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift:326:21: error: cannot find 'ResolvedLocationDisplay' in scope
+324 |         }()
+325 |         let elapsed = flutterDuration(clock.workingElapsed)
+326 |         let known = ResolvedLocationDisplay.knownLocations(from: env.auth.user?.locations ?? [])
+    |                     `- error: cannot find 'ResolvedLocationDisplay' in scope
+327 |         let selectedName = env.auth.selectedLocation?.name
+328 |         // Flutter `ResolvedLocationText(onlyKnownLocations: true)` — never fall back to office name.
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift:331:20: error: cannot find 'ResolvedLocationDisplay' in scope
+329 |         let checkInLocation: String = {
+330 |             guard checkIn != nil else { return "--" }
+331 |             return ResolvedLocationDisplay.onlyKnown(
+    |                    `- error: cannot find 'ResolvedLocationDisplay' in scope
+332 |                 rawLocation: displayLocation(
+333 |                     for: AttendanceAction.checkIn,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift:344:20: error: cannot find 'ResolvedLocationDisplay' in scope
+342 |         let checkOutLocation: String = {
+343 |             guard checkOut != nil else { return "--" }
+344 |             return ResolvedLocationDisplay.onlyKnown(
+    |                    `- error: cannot find 'ResolvedLocationDisplay' in scope
+345 |                 rawLocation: displayLocation(
+346 |                     for: AttendanceAction.checkOut,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift:367:21: error: cannot find 'AttendanceLocationLabel' in scope
+365 |                     )
+366 |                     Spacer().frame(height: 6)
+367 |                     AttendanceLocationLabel(text: checkInLocation, isRight: false)
+    |                     `- error: cannot find 'AttendanceLocationLabel' in scope
+368 |                 }
+369 |                 .frame(maxWidth: .infinity, alignment: .leading)
+
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/ClockViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockViewModel.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/SyncService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile SyncService.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Clock/TrustedTime.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile TrustedTime.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Join/JoinInviteService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile JoinInviteService.swift
+
+SwiftCompile normal arm64 Compiling\ KeychainStore.swift,\ TokenService.swift,\ AlertsScreen.swift,\ AlertsViewModel.swift,\ AttendanceModels.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/KeychainStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/TokenService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceModels.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/KeychainStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile KeychainStore.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Core/Storage/TokenService.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile TokenService.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AlertsScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Alerts/AlertsViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AlertsViewModel.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceModels.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceModels.swift
+
+SwiftCompile normal arm64 Compiling\ LeavesScreens.swift,\ LeavesViewModel.swift,\ DeviceViewModel.swift,\ MoreScreens.swift,\ ReminderSettings.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/DeviceViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/ReminderSettings.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeavesScreens.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Leaves/LeavesViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeavesViewModel.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/DeviceViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile DeviceViewModel.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/MoreScreens.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile MoreScreens.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/ReminderSettings.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ReminderSettings.swift
+
+SwiftCompile normal arm64 Compiling\ AttendanceScreen.swift,\ AttendanceStore.swift,\ AuthParsing.swift,\ AuthRepository.swift,\ AuthViewModel.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthParsing.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthRepository.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift:103:30: warning: 'where' only applies to the second pattern match in this 'case'
+101 |                 showAddAttendance = true
+102 |             }
+103 |         case .absent, .leave where !hasPunches, .unknown where !hasPunches:
+    |              |        |      `- warning: 'where' only applies to the second pattern match in this 'case'
+    |              |        `- note: disambiguate by adding a line break between them if this is desired
+    |              `- note: duplicate the 'where' on both patterns to check both patterns
+104 |             AttendanceDayOverviewSheet(
+105 |                 day: parsed,
+
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceScreen.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceScreen.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Attendance/AttendanceStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendanceStore.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthParsing.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AuthParsing.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthRepository.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AuthRepository.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/Auth/AuthViewModel.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AuthViewModel.swift
+
+SwiftCompile normal arm64 Compiling\ LeaveStatusFilterSheet.swift,\ LeaveTypePickerSheet.swift,\ LocationBottomSheet.swift,\ ReminderPickerSheets.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveStatusFilterSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveTypePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LocationSheet/LocationBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/MoreSheets/ReminderPickerSheets.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveStatusFilterSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeaveStatusFilterSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveTypePickerSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeaveTypePickerSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LocationSheet/LocationBottomSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LocationBottomSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/MoreSheets/ReminderPickerSheets.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ReminderPickerSheets.swift
+
+SwiftCompile normal arm64 Compiling\ HolidayBottomSheet.swift,\ ClockAttendanceDetailsSheet.swift,\ ApplyLeaveSheet.swift,\ LeaveDetailSheet.swift,\ LeaveHistoryDatePickerSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/HolidayBottomSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/ApplyLeaveSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveDetailSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveHistoryDatePickerSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:184:17: error: cannot find 'AttendanceLocationLabel' in scope
+182 | 
+183 |             HStack {
+184 |                 AttendanceLocationLabel(
+    |                 `- error: cannot find 'AttendanceLocationLabel' in scope
+185 |                     text: resolvedLocation(for: checkIn),
+186 |                     isRight: false,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:189:17: error: cannot find 'AttendanceLocationLabel' in scope
+187 |                     fontSize: 12
+188 |                 )
+189 |                 AttendanceLocationLabel(
+    |                 `- error: cannot find 'AttendanceLocationLabel' in scope
+190 |                     text: resolvedLocation(for: checkOut),
+191 |                     isRight: true,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:204:21: error: cannot find 'ResolvedLocationDisplay' in scope
+202 |     private func resolvedLocation(for event: ClockEvent?) -> String {
+203 |         guard event != nil else { return "--" }
+204 |         let known = ResolvedLocationDisplay.knownLocations(from: env.auth.user?.locations ?? [])
+    |                     `- error: cannot find 'ResolvedLocationDisplay' in scope
+205 |         return ResolvedLocationDisplay.onlyKnown(
+206 |             rawLocation: event?.location,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:205:16: error: cannot find 'ResolvedLocationDisplay' in scope
+203 |         guard event != nil else { return "--" }
+204 |         let known = ResolvedLocationDisplay.knownLocations(from: env.auth.user?.locations ?? [])
+205 |         return ResolvedLocationDisplay.onlyKnown(
+    |                `- error: cannot find 'ResolvedLocationDisplay' in scope
+206 |             rawLocation: event?.location,
+207 |             knownLocations: known,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:234:17: error: cannot find 'AttendanceLocationLabel' in scope
+232 |                 )
+233 |                 Spacer().frame(height: 8)
+234 |                 AttendanceLocationLabel(
+    |                 `- error: cannot find 'AttendanceLocationLabel' in scope
+235 |                     text: ResolvedLocationDisplay.onlyKnown(
+236 |                         rawLocation: event.location,
+
+/Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift:235:27: error: cannot find 'ResolvedLocationDisplay' in scope
+233 |                 Spacer().frame(height: 8)
+234 |                 AttendanceLocationLabel(
+235 |                     text: ResolvedLocationDisplay.onlyKnown(
+    |                           `- error: cannot find 'ResolvedLocationDisplay' in scope
+236 |                         rawLocation: event.location,
+237 |                         knownLocations: ResolvedLocationDisplay.knownLocations(
+
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/HolidayBottomSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile HolidayBottomSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/ClockSheets/ClockAttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ClockAttendanceDetailsSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/ApplyLeaveSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile ApplyLeaveSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveDetailSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeaveDetailSheet.swift
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/LeaveSheets/LeaveHistoryDatePickerSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile LeaveHistoryDatePickerSheet.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ObecnoEmployeeTests (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling APIClient.swift, APIConstants.swift, APIError.swift, AppPreferences.swift, AttendanceQueueStore.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 Compiling\ AttendancePayloadTests.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AttendancePayloadTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+
+SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployeeTests/AttendancePayloadTests.swift (in target 'ObecnoEmployeeTests' from project 'ObecnoEmployee')
+    cd /Users/hassan/Downloads/obecno/obecno-ios-employee
+    builtin-SwiftPerFileCompile AttendancePayloadTests.swift
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hassan/Library/Developer/Xcode/DerivedData/ObecnoEmployee-bhlbzrolygxmhgdrdasredckaldu/Logs/Test/Test-ObecnoEmployee-2026.12.12_00-31-18-+0500.xcresult
+
+Testing failed:
+	Cannot find 'ResolvedLocationDisplay' in scope
+	Cannot find 'ResolvedLocationDisplay' in scope
+	Cannot find 'ResolvedLocationDisplay' in scope
+	Cannot find 'AttendanceLocationLabel' in scope
+	Cannot find 'AttendanceLocationLabel' in scope
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ SmartAttendanceService.swift,\ AppSheetChrome.swift,\ AddAttendanceSheet.swift,\ AttendanceDayOverviewSheet.swift,\ AttendanceDetailsSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Features/More/SmartAttendanceService.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AppSheetChrome.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AddAttendanceSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDayOverviewSheet.swift /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+	SwiftCompile normal arm64 /Users/hassan/Downloads/obecno/obecno-ios-employee/ObecnoEmployee/Shared/BottomSheets/AttendanceSheets/AttendanceDetailsSheet.swift (in target 'ObecnoEmployee' from project 'ObecnoEmployee')
+	Testing project ObecnoEmployee with scheme ObecnoEmployee
+(3 failures)

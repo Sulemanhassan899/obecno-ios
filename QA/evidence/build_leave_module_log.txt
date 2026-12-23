@@ -1,0 +1,36 @@
+2026-12-12 02:18:04.521 xcodebuild[89147:23608656] Writing error result bundle to /var/folders/v7/kk9vvy0n4ydbjqg3y5sfyfhc0000gq/T/ResultBundle_2026-12-12_02-18-0004.xcresult
+xcodebuild: error: Unable to find a device matching the provided destination specifier:
+		{ platform:iOS Simulator, OS:latest, name:iPhone 17 Pro }
+
+	The requested device could not be found because no available devices matched the request.
+
+	Destinations compatible with the "ObecnoEmployee" scheme:
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:00006020-000218103EBB401E, name:My Mac }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:iOS Simulator, arch:arm64, id:5A5CAC1C-838F-4076-BB61-6F34D4BDBAC8, OS:26.5, name:My iPhone 16 }
+		{ platform:iOS Simulator, arch:arm64, id:EC5A481A-A060-410D-904D-64230AADC46F, OS:26.5, name:iPad (A16) }
+		{ platform:iOS Simulator, arch:arm64, id:F1D0D747-89A4-4212-B97B-26696558F58C, OS:27.0, name:iPad (A16) }
+		{ platform:iOS Simulator, arch:arm64, id:8DD6D222-C4DB-4084-AF77-5A9608B13580, OS:26.5, name:iPad Air 11-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:94841F1A-8F6F-427A-96E8-85920790D1DB, OS:27.0, name:iPad Air 11-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:964D567E-5B5C-414F-BE8A-BB5EDD48A309, OS:26.5, name:iPad Air 13-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:60FB3287-B8B2-4C70-BDEC-7BE92B6AE3F3, OS:27.0, name:iPad Air 13-inch (M4) }
+		{ platform:iOS Simulator, arch:arm64, id:5D88CDE6-4F61-4F00-8CDC-705D4AE0E892, OS:26.5, name:iPad Pro 11-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:32179D29-D84F-4538-8085-54F5122755EC, OS:27.0, name:iPad Pro 11-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:158BCECF-A949-4CB7-9A56-2ACD1445C88C, OS:26.5, name:iPad Pro 13-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:CFE32E3D-E962-49B6-811B-7DC19E5E3A41, OS:27.0, name:iPad Pro 13-inch (M5) }
+		{ platform:iOS Simulator, arch:arm64, id:F715F34C-7B95-4021-B722-97A580C0587F, OS:26.5, name:iPad mini (A17 Pro) }
+		{ platform:iOS Simulator, arch:arm64, id:AADD802E-3221-421A-97C6-DF90CEAE2221, OS:27.0, name:iPad mini (A17 Pro) }
+		{ platform:iOS Simulator, arch:arm64, id:4E673E82-716A-4B93-B2B1-2C32BD4B7E7E, OS:26.5, name:iPhone 17 }
+		{ platform:iOS Simulator, arch:arm64, id:02DDABD2-2776-475C-8FA9-1BDCE02A0D2F, OS:27.0, name:iPhone 17 }
+		{ platform:iOS Simulator, arch:arm64, id:8503BD19-AAAA-49A8-916E-BD336EDF19F1, OS:26.5, name:iPhone 17 Pro }
+		{ platform:iOS Simulator, arch:arm64, id:AEE4218E-00E2-4CEE-A7A9-61AA7206704E, OS:26.5, name:iPhone 17 Pro Max }
+		{ platform:iOS Simulator, arch:arm64, id:AC366F0E-4656-4C5C-92D7-53501535E586, OS:26.5, name:iPhone 17e }
+		{ platform:iOS Simulator, arch:arm64, id:F74D5C70-1E1B-4F0E-8AA6-01B6F8BFD6FE, OS:27.0, name:iPhone 17e }
+		{ platform:iOS Simulator, arch:arm64, id:6BF3C81A-86AD-4189-848C-7350F87BB545, OS:27.0, name:iPhone 18 Pro }
+		{ platform:iOS Simulator, arch:arm64, id:AD6F9E99-A0DA-4303-95B1-E3FC0A2E0D12, OS:27.0, name:iPhone 18 Pro Max }
+		{ platform:iOS Simulator, arch:arm64, id:3D40D657-5EBE-4E23-8EBB-0170C9241ECD, OS:26.5, name:iPhone Air }
+		{ platform:iOS Simulator, arch:arm64, id:10A9F0C0-44A6-4F34-AC58-E2263D0A8F79, OS:27.0, name:iPhone Air }
+
+	Destinations incompatible with the "ObecnoEmployee" scheme:
+		{ platform:macOS, arch:arm64e, id:00006020-000218103EBB401E, name:My Mac, error:My Mac’s macOS platform doesn’t match ObecnoEmployee.app’s supported platforms. You can change ObecnoEmployee.app’s Base SDK or Supported Platforms to support My Mac. }
