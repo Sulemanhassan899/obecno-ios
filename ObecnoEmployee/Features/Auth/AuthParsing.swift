@@ -43,6 +43,10 @@ enum AuthParsing {
             ?? (data["locations"] as? [[String: Any]])
             ?? []
         var locations = locationsRaw.compactMap(parseLocation)
+        let defaultLocationId = stringValue(
+            userMap["default_location_id"] ?? data["default_location_id"]
+        )
+        locations = AuthLocationList.normalize(locations, defaultLocationId: defaultLocationId)
         if let policyRadius {
             locations = locations.map { loc in
                 var copy = loc
@@ -85,6 +89,10 @@ enum AuthParsing {
                 ?? userMap["image_url"]
         )
 
+        let permissionLocationMap = (userMap["permission_location"] as? [String: Any])
+            ?? (data["permission_location"] as? [String: Any])
+        let permissionLocation = permissionLocationMap.flatMap(parseLocation)
+
         return AuthUser(
             id: id,
             name: name,
@@ -98,7 +106,8 @@ enum AuthParsing {
             isEmployee: isEmployee,
             department: stringValue(userMap["department"]),
             joiningDate: stringValue(userMap["joining_date"]),
-            photoUrl: absoluteMediaURL(photoRaw)
+            photoUrl: absoluteMediaURL(photoRaw),
+            permissionLocation: permissionLocation
         )
     }
 

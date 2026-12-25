@@ -55,6 +55,18 @@ actor TokenService {
         KeychainStore.getJSON([PermissionItem].self, forKey: Keys.permissions) ?? []
     }
 
+    func cachePermissionLocation(_ location: AuthLocation?) throws {
+        if let location {
+            try KeychainStore.setJSON(location, forKey: Keys.permissionLocation)
+        } else {
+            KeychainStore.remove(Keys.permissionLocation)
+        }
+    }
+
+    func cachedPermissionLocation() -> AuthLocation? {
+        KeychainStore.getJSON(AuthLocation.self, forKey: Keys.permissionLocation)
+    }
+
     func clearAll() {
         [Keys.token, Keys.company, Keys.locations, Keys.permissions, Keys.permissionLocation]
             .forEach(KeychainStore.remove)

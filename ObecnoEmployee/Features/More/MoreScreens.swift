@@ -356,7 +356,8 @@ private struct AlignLeading<Content: View>: View {
 struct ProfileSettingsDetail: View {
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
-    @State private var collapsedSections: Set<String> = []
+    /// Flutter `_expanded` starts empty — permission sections start collapsed.
+    @State private var expandedSections: Set<String> = []
 
     var body: some View {
         ScrollView {
@@ -541,11 +542,11 @@ struct ProfileSettingsDetail: View {
     }
 
     private func permissionSectionCard(_ key: String, _ items: [PermissionItem]) -> some View {
-        let collapsed = collapsedSections.contains(key)
+        let collapsed = !expandedSections.contains(key)
         return VStack(spacing: 0) {
             Button {
-                if collapsed { collapsedSections.remove(key) }
-                else { collapsedSections.insert(key) }
+                if collapsed { expandedSections.insert(key) }
+                else { expandedSections.remove(key) }
             } label: {
                 HStack {
                     AppText.p1(prettySection(key), align: .leading)
@@ -1952,29 +1953,25 @@ struct LegalScreen: View {
     }
 
     private func load() async {
+        if let cached = LegalCacheStore.cached(kind: kind) {
+            content = cached.content
+            updatedAt = cached.updatedAt
+        }
         let path = kind == .terms
             ? APIConstants.Endpoints.termsAndConditions
             : APIConstants.Endpoints.privacyPolicy
         guard let json = try? await APIClient.shared.get(path, skipAuthInterceptor: true) else {
-            content = "Content not available"
+            if content == "Loading…" { content = "Content not available" }
             return
         }
-        let data = json["data"]
-        var raw = ""
-        if let s = data as? String {
-            raw = s
-        } else if let map = data as? [String: Any] {
-            raw = (map["content"] as? String)
-                ?? (map["html"] as? String)
-                ?? (map["body"] as? String)
-                ?? ""
-            updatedAt = map["updated_at"] as? String ?? map["updatedAt"] as? String
+        let parsed = LegalCacheStore.parse(json)
+        if parsed.content.isEmpty {
+            if content == "Loading…" { content = "Content not available" }
+            return
         }
-        if raw.isEmpty {
-            raw = (json["message"] as? String) ?? ""
-        }
-        let plain = HtmlPlainText.strip(raw)
-        content = plain.isEmpty ? "Content not available" : plain
+        content = parsed.content
+        updatedAt = parsed.updatedAt
+        LegalCacheStore.cache(kind: kind, content: parsed.content, updatedAt: parsed.updatedAt)
     }
 }
 

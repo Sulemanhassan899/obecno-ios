@@ -70,6 +70,12 @@ struct LoginEmailScreen: View {
                 return
             }
         }
+        if DebugLocalInvite.isAllowed,
+           env.join.hasLocalAccount(trimmed) || env.join.hasOpenLinkInvite {
+            env.auth.verifiedEmail = trimmed
+            env.router.path.append(.loginPassword)
+            return
+        }
         if await env.auth.checkEmail(trimmed) {
             env.router.path.append(.loginPassword)
         } else {

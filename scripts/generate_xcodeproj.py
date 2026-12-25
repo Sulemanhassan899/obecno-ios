@@ -37,6 +37,8 @@ def main() -> None:
         "resources": nid(),
         "frameworks": nid(),
         "testSources": nid(),
+        "testProxy": nid(),
+        "testDep": nid(),
         "projConfigs": nid(),
         "appConfigs": nid(),
         "testConfigs": nid(),
@@ -184,12 +186,25 @@ def main() -> None:
     w('\t\t\tproductType = "com.apple.product-type.application";')
     w("\t\t};")
 
+    w(f"\t\t{ids['testProxy']} = {{")
+    w("\t\t\tisa = PBXContainerItemProxy;")
+    w(f"\t\t\tcontainerPortal = {ids['project']};")
+    w("\t\t\tproxyType = 1;")
+    w(f"\t\t\tremoteGlobalIDString = {ids['appTarget']};")
+    w('\t\t\tremoteInfo = ObecnoEmployee;')
+    w("\t\t};")
+    w(f"\t\t{ids['testDep']} = {{")
+    w("\t\t\tisa = PBXTargetDependency;")
+    w(f"\t\t\ttarget = {ids['appTarget']};")
+    w(f"\t\t\ttargetProxy = {ids['testProxy']};")
+    w("\t\t};")
+
     w(f"\t\t{ids['testTarget']} = {{")
     w("\t\t\tisa = PBXNativeTarget;")
     w(f"\t\t\tbuildConfigurationList = {ids['testConfigs']};")
     w(f"\t\t\tbuildPhases = ({ids['testSources']});")
     w("\t\t\tbuildRules = ();")
-    w("\t\t\tdependencies = ();")
+    w(f"\t\t\tdependencies = ({ids['testDep']});")
     w('\t\t\tname = ObecnoEmployeeTests;')
     w('\t\t\tproductName = ObecnoEmployeeTests;')
     w(f"\t\t\tproductReference = {ids['testProduct']};")
@@ -257,11 +272,12 @@ def main() -> None:
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ObecnoEmployee/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.obecno.employee;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.obecno.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -270,14 +286,16 @@ def main() -> None:
     cfg(ids["debugApp"], "Debug", app_body)
     cfg(ids["releaseApp"], "Release", app_body)
     test_body = """
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.obecno.employee.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.obecno.app.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ObecnoEmployee.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ObecnoEmployee";
 """
     cfg(ids["debugTest"], "Debug", test_body)
     cfg(ids["releaseTest"], "Release", test_body)

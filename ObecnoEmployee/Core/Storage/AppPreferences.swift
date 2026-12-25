@@ -19,45 +19,51 @@ enum AppPreferenceKey {
 final class AppPreferences {
     static let shared = AppPreferences()
     private let defaults = UserDefaults.standard
+    private let flags = SessionFlagStore.shared
 
     var onboardingCompleted: Bool {
-        get { defaults.bool(forKey: AppPreferenceKey.onboardingCompleted) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.onboardingCompleted) }
+        get { flags.onboardingCompleted }
+        set { flags.onboardingCompleted = newValue }
     }
 
     var permissionsSetupCompleted: Bool {
-        get { defaults.bool(forKey: AppPreferenceKey.permissionsSetupCompleted) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.permissionsSetupCompleted) }
+        get { flags.permissionsSetupCompleted }
+        set { flags.permissionsSetupCompleted = newValue }
     }
 
     var savedLoginEmail: String? {
-        get { defaults.string(forKey: AppPreferenceKey.savedLoginEmail) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.savedLoginEmail) }
+        get { flags.savedLoginEmail }
+        set { flags.savedLoginEmail = newValue }
     }
 
     var sessionActive: Bool {
-        get { defaults.bool(forKey: AppPreferenceKey.sessionActive) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.sessionActive) }
+        get { flags.sessionActive }
+        set { flags.sessionActive = newValue }
     }
 
     var sessionUserId: String? {
-        get { defaults.string(forKey: AppPreferenceKey.sessionUserId) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.sessionUserId) }
+        get { flags.sessionUserId }
+        set { flags.sessionUserId = newValue }
     }
 
     var sessionUserRole: String? {
-        get { defaults.string(forKey: AppPreferenceKey.sessionUserRole) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.sessionUserRole) }
+        get { flags.sessionUserRole }
+        set { flags.sessionUserRole = newValue }
     }
 
     var selectedLocationId: String? {
-        get { defaults.string(forKey: AppPreferenceKey.selectedLocationId) }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.selectedLocationId) }
+        get { flags.selectedLocationId }
+        set { flags.selectedLocationId = newValue }
     }
 
     var rememberMe: Bool {
-        get { defaults.object(forKey: AppPreferenceKey.rememberMe) as? Bool ?? true }
-        set { defaults.set(newValue, forKey: AppPreferenceKey.rememberMe) }
+        get { flags.rememberMe }
+        set { flags.rememberMe = newValue }
+    }
+
+    var localInviteSession: Bool {
+        get { flags.localInviteSession }
+        set { flags.localInviteSession = newValue }
     }
 
     func clearSessionFlags() {
@@ -65,6 +71,7 @@ final class AppPreferences {
         sessionUserId = nil
         sessionUserRole = nil
         selectedLocationId = nil
+        localInviteSession = false
         // Keep permissionsSetupCompleted — OS grants persist across logout (HIG).
     }
 }

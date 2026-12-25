@@ -76,6 +76,10 @@ struct AuthRepository {
         )
     }
 
+    func logout() async throws {
+        _ = try await client.post(APIConstants.Endpoints.logout, body: [:], skipAuthInterceptor: true)
+    }
+
     func refresh(refreshToken: String?, accessToken: String?) async throws -> TokenModel {
         var body: [String: Any] = [:]
         if let refreshToken, !refreshToken.isEmpty { body["refresh_token"] = refreshToken }

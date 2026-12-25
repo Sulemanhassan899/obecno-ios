@@ -131,6 +131,12 @@ struct AttendanceDay: Identifiable, Equatable, Codable {
     var workedMinutes: Int?
     var leaveType: String?
     var note: String?
+    /// Flutter `attendance_days.record_id` / `is_edited` / `total_break_duration`.
+    var recordId: Int? = nil
+    var isEdited: Bool? = nil
+    var totalBreakSeconds: Int? = nil
+    /// Full punch list used only for offline SQLite event rows.
+    var cachedEvents: [AttendanceCachedEvent]? = nil
 }
 
 struct AttendanceMonthCache: Codable {

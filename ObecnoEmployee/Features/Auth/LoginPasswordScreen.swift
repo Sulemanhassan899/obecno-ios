@@ -78,16 +78,38 @@ struct LoginPasswordScreen: View {
             localError = "Minimum 6 characters required"
             return
         }
+        if DebugLocalInvite.isAllowed,
+           let invite = DebugLocalInvite.match(
+            records: env.join.records,
+            contact: env.auth.verifiedEmail,
+            password: password
+           ) {
+            if await env.auth.loginWithLocalInvite(
+                contact: env.auth.verifiedEmail,
+                companyName: invite.companyName,
+                locationName: nil
+            ) {
+                if let userId = env.auth.user?.id {
+                    env.trustedTime.ensureLogin(userId: userId, createIfMissing: true)
+                    env.reminders.bind(userId: userId)
+                }
+                await env.routeAfterLoginPreparingPermissions()
+            } else {
+                localError = env.auth.errorMessage
+            }
+            return
+        }
         if await env.auth.login(password: password, rememberMe: true) {
             if let userId = env.auth.user?.id {
                 env.trustedTime.ensureLogin(userId: userId, createIfMissing: true)
+                env.reminders.bind(userId: userId)
             }
             if let radius = env.auth.user?.permissions
                 .first(where: { $0.key == "location_radius" })
                 .flatMap({ Int($0.value ?? "") }) {
                 env.clock.applyPolicyRadius(radius)
             }
-            env.router.routeAfterLogin()
+            await env.routeAfterLoginPreparingPermissions()
         }
     }
 }

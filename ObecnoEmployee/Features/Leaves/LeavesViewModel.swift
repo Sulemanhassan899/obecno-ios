@@ -228,6 +228,7 @@ actor LeaveOfflineStore {
     private func typesKey(_ userId: String) -> String { "leave_module_types_v2_\(userId)" }
     private func holidaysKey(_ userId: String) -> String { "leave_module_holidays_v2_\(userId)" }
     private func queueKey(_ userId: String) -> String { "leave_module_queue_v2_\(userId)" }
+    private func quotaKey(_ userId: String) -> String { "leave_module_quota_v2_\(userId)" }
 
     func loadCache(userId: String) -> [LeaveRequest] {
         KeychainStore.getJSON([LeaveRequest].self, forKey: cacheKey(userId)) ?? []
@@ -261,11 +262,20 @@ actor LeaveOfflineStore {
         try? KeychainStore.setJSON(items, forKey: queueKey(userId))
     }
 
+    func saveQuotaResetLabel(_ label: String, userId: String) {
+        try? KeychainStore.set(label, forKey: quotaKey(userId))
+    }
+
+    func loadQuotaResetLabel(userId: String) -> String? {
+        KeychainStore.get(quotaKey(userId))
+    }
+
     func clear(userId: String) {
         KeychainStore.remove(cacheKey(userId))
         KeychainStore.remove(typesKey(userId))
         KeychainStore.remove(holidaysKey(userId))
         KeychainStore.remove(queueKey(userId))
+        KeychainStore.remove(quotaKey(userId))
     }
 }
 
@@ -299,6 +309,7 @@ final class LeavesViewModel {
 
     private var pendingPollTask: Task<Void, Never>?
     private var loadedOnce = false
+    private var loadedUserId: String?
 
     var totalAvailable: Int { balances.allAvailable }
 
@@ -336,10 +347,24 @@ final class LeavesViewModel {
         isLoading = true
         defer { isLoading = false }
 
+        if loadedUserId != userId {
+            loadedOnce = false
+            requests = []
+            types = []
+            holidays = []
+            birthdays = []
+            companyEvents = []
+            reportsToName = nil
+            loadedUserId = userId
+        }
+
         if !loadedOnce {
             requests = await store.loadCache(userId: userId)
             types = await store.loadTypes(userId: userId)
             holidays = await store.loadHolidays(userId: userId)
+            if let cachedQuota = await store.loadQuotaResetLabel(userId: userId), !cachedQuota.isEmpty {
+                quotaResetLabel = cachedQuota
+            }
         }
 
         do {
@@ -377,6 +402,7 @@ final class LeavesViewModel {
                 }
                 if let label = Self.parseResetLabel(balancesResp) {
                     quotaResetLabel = label
+                    await store.saveQuotaResetLabel(label, userId: userId)
                 }
             }
             if !parsedTypes.isEmpty || types.isEmpty {
@@ -437,6 +463,7 @@ final class LeavesViewModel {
         companyEvents = []
         reportsToName = nil
         loadedOnce = false
+        loadedUserId = nil
         await store.clear(userId: userId)
     }
 
@@ -512,11 +539,14 @@ final class LeavesViewModel {
                 try await postApply(draft)
                 lastSuccessMessage = leaveId == nil ? "Leave submitted" : "Leave updated"
                 message = lastSuccessMessage
+                let submittedNote = draft.reason
+                let submittedDoc = draft.documentName
                 editingLeaveId = nil
                 reason = ""
                 documentName = nil
                 documentData = nil
                 await load(userId: userId)
+                retainSubmitted(leaveId: leaveId, note: submittedNote, documentName: submittedDoc)
             } catch {
                 await enqueue(draft, userId: userId)
                 message = "Saved offline. Will sync when online."
@@ -524,6 +554,20 @@ final class LeavesViewModel {
         } else {
             await enqueue(draft, userId: userId)
             message = "Saved offline. Will sync when online."
+        }
+    }
+
+    private func retainSubmitted(leaveId: String?, note: String, documentName: String?) {
+        if let leaveId, let idx = requests.firstIndex(where: { $0.id == leaveId }) {
+            requests[idx] = LeaveNoteParse.retainSubmitted(requests[idx], note: note, documentName: documentName)
+            return
+        }
+        if let idx = requests.firstIndex(where: {
+            $0.startDate == AttendanceViewModel.dayString(from: startDate)
+                && $0.endDate == AttendanceViewModel.dayString(from: endDate)
+                && $0.status == .pending
+        }) {
+            requests[idx] = LeaveNoteParse.retainSubmitted(requests[idx], note: note, documentName: documentName)
         }
     }
 
@@ -545,15 +589,36 @@ final class LeavesViewModel {
     }
 
     private func postApply(_ draft: LeaveApplyDraft) async throws {
-        let body = Self.applyBody(from: draft)
-        if let b64 = draft.documentBase64,
+        var working = draft
+        if let b64 = working.documentBase64,
+           let data = Data(base64Encoded: b64),
+           !data.isEmpty {
+            let compressed = LeaveDocumentCompressor.compress(data, fileName: working.documentName)
+            working.documentBase64 = compressed.bytes.base64EncodedString()
+            working.documentName = compressed.fileName
+        }
+        let body = Self.applyBody(from: working)
+        let isUpdate = working.action == .update
+        let updatePath = working.leaveId.map { LeaveUpdateAPI.path(for: $0) }
+        if let b64 = working.documentBase64,
            let data = Data(base64Encoded: b64),
            !data.isEmpty {
             let fields = body.reduce(into: [String: String]()) { acc, pair in
                 acc[pair.key] = "\(pair.value)"
             }
-            let fileName = draft.documentName ?? "document.bin"
+            let fileName = working.documentName ?? "document.bin"
             let mime = Self.mimeType(for: fileName)
+            if isUpdate, let updatePath {
+                _ = try await client.putMultipart(
+                    updatePath,
+                    fields: fields,
+                    fileFieldName: "document",
+                    fileData: data,
+                    fileName: fileName,
+                    mimeType: mime
+                )
+                return
+            }
             do {
                 _ = try await client.postMultipart(
                     APIConstants.Endpoints.employeeLeaveApply,
@@ -578,6 +643,8 @@ final class LeavesViewModel {
                     throw error
                 }
             }
+        } else if isUpdate, let updatePath {
+            _ = try await client.put(updatePath, body: body)
         } else {
             do {
                 _ = try await client.post(APIConstants.Endpoints.employeeLeaveApply, body: body)
@@ -598,6 +665,10 @@ final class LeavesViewModel {
         case "png": return "image/png"
         case "jpg", "jpeg": return "image/jpeg"
         case "txt": return "text/plain"
+        case "doc": return "application/msword"
+        case "docx": return "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        case "heic": return "image/heic"
+        case "webp": return "image/webp"
         default: return "application/octet-stream"
         }
     }
@@ -691,13 +762,17 @@ final class LeavesViewModel {
                     ?? item["state"]
                     ?? item["badge_status"]
             )
-            var status = LeaveStatus.parse(statusRaw)
+            var status = FlutterLeaveRequestStatus.resolve(item)
             if status == .unknown {
-                if (item["is_approved"] as? Bool) == true { status = .approved }
-                if (item["is_rejected"] as? Bool) == true { status = .rejected }
+                status = LeaveStatus.parse(statusRaw)
+                if status == .unknown {
+                    if (item["is_approved"] as? Bool) == true { status = .approved }
+                    if (item["is_rejected"] as? Bool) == true { status = .rejected }
+                }
             }
 
-            let reason = AuthParsing.stringValue(item["reason"] ?? item["note"] ?? item["comment"])
+            let reason = LeaveNoteParse.firstNonEmpty(from: item)
+                ?? AuthParsing.stringValue(item["reason"] ?? item["note"] ?? item["comment"])
             let createdAt = AuthParsing.stringValue(
                 item["created_at"] ?? item["requested_at"] ?? item["applied_at"] ?? item["submitted_at"]
             )

@@ -44,14 +44,17 @@ enum AlertNavigation {
     static func filter(forPayload payload: String?) -> AlertFilter? {
         guard let payload, !payload.isEmpty else { return nil }
         if isLeavePayload(payload) { return .leaves }
-        if payload == "test" || payload.hasPrefix("smart-") { return .reminder }
+        if payload == "test" || payload == "smart-enabled" { return .reminder }
+        if payload.hasPrefix("smart-leave") || payload.hasPrefix("smart-checkout") { return .checkOut }
+        if payload.hasPrefix("smart-") { return .checkIn }
         if payload == employeeDevicePayload { return .device }
-        if let type = ReminderType.fromStorageKey(payload) ?? ReminderType(rawValue: payload) {
-            switch type {
-            case .checkIn, .checkInMissed: return .checkIn
-            case .checkOut, .checkOutMissed: return .checkOut
-            default: return .reminder
-            }
+        if ReminderType.fromStorageKey(payload) != nil
+            || ReminderType(rawValue: payload) != nil
+            || ["enter_location", "enterLocation", "leave_location", "leaveLocation",
+                "smart_attendance", "smartAttendance", "very_long_attendance",
+                "veryLongAttendance", "check_in", "check_out", "check_in_missed",
+                "check_out_missed", "break_time", "longerBreak", "longer_break"].contains(payload) {
+            return ReminderAlertRouting.chip(forType: payload)
         }
         return nil
     }
@@ -77,7 +80,11 @@ enum AlertNavigation {
         if payload == employeeDevicePayload { return true }
         if isLeavePayload(payload) { return true }
         if payload == "test" || payload.hasPrefix("smart-") { return true }
-        return ReminderType.fromStorageKey(payload) != nil || ReminderType(rawValue: payload) != nil
+        if ReminderType.fromStorageKey(payload) != nil || ReminderType(rawValue: payload) != nil {
+            return true
+        }
+        return ReminderAlertRouting.chip(forType: payload) != .reminder
+            || ["break_time", "breakTime", "longer_break", "longerBreak"].contains(payload)
     }
 
     /// Prefer explicit `payload` userInfo; fall back to reminder `type` / leaveKey.
@@ -273,6 +280,29 @@ final class AlertsViewModel {
         loadPersistedItems()
     }
 
+    func resetForLogout() {
+        stopLeavePolling()
+        items = []
+        filter = .all
+        tabVisible = false
+        hasUnseenNotification = false
+        hasLeaveSyncedOnce = false
+        focusLeaveKey = nil
+        errorMessage = nil
+        isLoading = false
+        for key in [
+            EmployeeSessionCleanup.alertsItemsKey,
+            EmployeeSessionCleanup.alertsLegacyItemsKey,
+            EmployeeSessionCleanup.alertsSeenKey,
+            EmployeeSessionCleanup.alertsLeaveArchiveKey,
+            EmployeeSessionCleanup.alertsLeaveNotifiedKey,
+            EmployeeSessionCleanup.alertsDeviceStatusKey,
+        ] {
+            UserDefaults.standard.removeObject(forKey: key)
+            KeychainStore.remove(key)
+        }
+    }
+
     func setTabVisible(_ visible: Bool) {
         tabVisible = visible
         if visible {
@@ -334,7 +364,7 @@ final class AlertsViewModel {
                 category: .leaves,
                 title: "You have requested a leave",
                 body: "\(leave.typeName) · \(leave.startDate) → \(leave.endDate)",
-                createdAt: Date(),
+                createdAt: Self.leaveAlertStamp(leave),
                 leaveKey: alertKey,
                 leaveRequestId: leave.id,
                 leaveStatus: leave.status,
@@ -454,21 +484,7 @@ final class AlertsViewModel {
         id: String? = nil
     ) {
         let typeKey = reminderType ?? ""
-        let category: AlertFilter = {
-            if typeKey.contains("check_in") || typeKey == ReminderType.checkIn.rawValue
-                || typeKey == ReminderType.checkInMissed.rawValue
-                || typeKey == ReminderType.checkIn.storageKey
-                || typeKey == ReminderType.checkInMissed.storageKey {
-                return .checkIn
-            }
-            if typeKey.contains("check_out") || typeKey == ReminderType.checkOut.rawValue
-                || typeKey == ReminderType.checkOutMissed.rawValue
-                || typeKey == ReminderType.checkOut.storageKey
-                || typeKey == ReminderType.checkOutMissed.storageKey {
-                return .checkOut
-            }
-            return .reminder
-        }()
+        let category = ReminderAlertRouting.chip(forType: typeKey)
 
         let alertId = id ?? UUID().uuidString
         if items.contains(where: { $0.id == alertId }) { return }
@@ -547,6 +563,17 @@ final class AlertsViewModel {
         if items.count != before {
             persistItems()
         }
+    }
+
+    /// Flutter `alertSortTime`: request time, else leave start.
+    private static func leaveAlertStamp(_ leave: LeaveRequest) -> Date {
+        if let raw = leave.createdAt, let parsed = AttendanceFormatters.parseISODate(String(raw.prefix(10))) {
+            return parsed
+        }
+        if let parsed = AttendanceFormatters.parseISODate(String(leave.startDate.prefix(10))) {
+            return parsed
+        }
+        return Date()
     }
 
     private func persistItems() {

@@ -167,8 +167,36 @@ struct AttendanceScreen: View {
     private func attendanceSheet(for day: AttendanceDay) -> some View {
         let parsed = AttendanceFormatters.parseISODate(day.date) ?? Date()
         let hasPunches = day.checkIn != nil || day.checkOut != nil
-        switch day.classification {
-        case .holiday where !hasPunches, .weekend where !hasPunches:
+        let hasPendingAdd = env.attendance.editRequests.contains {
+            $0.date == day.date && $0.status.lowercased() == "pending"
+        }
+        let decided = env.leaves.requestsForDay(parsed).first {
+            $0.status == .approved || $0.status == .rejected
+        }
+        let destination = AttendanceDayRouting.destination(
+            classification: day.classification,
+            hasPunches: hasPunches,
+            hasPendingAdd: hasPendingAdd,
+            decidedLeave: decided != nil
+        )
+        switch destination {
+        case .leaveDetail:
+            if let decided {
+                LeaveDetailSheet(request: decided)
+            } else {
+                AttendanceDayOverviewSheet(
+                    day: parsed,
+                    leaveType: day.leaveType,
+                    leaveNote: day.note,
+                    onAddAttendance: { prepareAddAttendance(day: parsed, creating: true) },
+                    onApplyLeave: {
+                        env.attendance.selectedDay = nil
+                        applyLeaveDay = IdentifiableDate(date: parsed)
+                    },
+                    onOpenLeaveDetail: {}
+                )
+            }
+        case .holiday:
             HolidayBottomSheet(
                 day: parsed,
                 title: day.note?.hasPrefix("Weekend") == true
@@ -178,7 +206,7 @@ struct AttendanceScreen: View {
             ) {
                 prepareAddAttendance(day: parsed, creating: true)
             }
-        case .absent, .leave where !hasPunches, .unknown where !hasPunches:
+        case .overview:
             AttendanceDayOverviewSheet(
                 day: parsed,
                 leaveType: day.leaveType ?? env.leaves.requestsForDay(parsed).first?.typeName,
@@ -196,7 +224,7 @@ struct AttendanceScreen: View {
                     }
                 }
             )
-        default:
+        case .details:
             AttendanceDetailsSheet(
                 day: day,
                 onEditAttendance: {

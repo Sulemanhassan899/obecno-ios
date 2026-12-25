@@ -22,6 +22,23 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         manager.distanceFilter = 5
         manager.allowsBackgroundLocationUpdates = false
         manager.pausesLocationUpdatesAutomatically = true
+        applyBackgroundLocationIfAllowed()
+    }
+
+    var lastFixIsMocked: Bool {
+        #if targetEnvironment(simulator)
+        // Xcode simulated GPS sets `isSimulatedBySoftware`. Treat it as a real
+        // fix so Clock can check in on Simulator; device builds still reject mock.
+        return false
+        #else
+        lastLocation?.sourceInformation?.isSimulatedBySoftware == true
+        #endif
+    }
+
+    private func applyBackgroundLocationIfAllowed() {
+        let always = manager.authorizationStatus == .authorizedAlways
+        manager.allowsBackgroundLocationUpdates = always
+        manager.showsBackgroundLocationIndicator = always
     }
 
     var hasWhenInUse: Bool {
@@ -136,6 +153,7 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
             self.authorizationStatus = manager.authorizationStatus
+            self.applyBackgroundLocationIfAllowed()
             if manager.authorizationStatus != .notDetermined {
                 self.authContinuation?.resume(returning: self.hasWhenInUse)
                 self.authContinuation = nil

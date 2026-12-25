@@ -85,11 +85,17 @@ final class AppRouter {
     }
 
     func routeAfterLogin() {
-        if !AppPreferences.shared.permissionsSetupCompleted {
-            root = .enablePermissions
+        let prefs = AppPreferences.shared
+        if PermissionGate.shouldSkipEnableScreen(
+            setupDone: prefs.permissionsSetupCompleted,
+            location: false,
+            notifications: false,
+            motion: false
+        ) {
+            root = .employeeTabs
             path = []
         } else {
-            root = .employeeTabs
+            root = .enablePermissions
             path = []
         }
     }

@@ -105,6 +105,7 @@ struct AuthUser: Codable, Equatable, Identifiable {
     var department: String?
     var joiningDate: String?
     var photoUrl: String?
+    var permissionLocation: AuthLocation? = nil
 
     var isManagerRole: Bool {
         let roles = ([role].compactMap { $0 } + roleIds).map { $0.lowercased() }

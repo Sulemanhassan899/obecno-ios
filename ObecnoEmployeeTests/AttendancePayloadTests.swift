@@ -192,7 +192,10 @@ final class ReminderCopyTests: XCTestCase {
             breakStartedAt: nil
         )
         let types = Set(planned.map(\.type))
-        XCTAssertFalse(types.contains(.checkIn))
+        // 14-day lookahead still schedules future check-in reminders.
+        XCTAssertFalse(planned.contains {
+            $0.type == .checkIn && Calendar.current.isDate($0.fireAt, inSameDayAs: now)
+        })
         XCTAssertTrue(types.contains(.checkOut))
         XCTAssertTrue(types.contains(.breakTime))
     }

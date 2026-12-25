@@ -7,6 +7,7 @@ enum APIConstants {
     static let resourceTimeout: TimeInterval = 20
     static let maxRetries = 3
     static let retryBaseDelay: TimeInterval = 0.5
+    static let enableApiLogging = false
 
     enum Endpoints {
         static let login = "/auth/login"

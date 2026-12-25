@@ -235,6 +235,19 @@ final class DeviceViewModel {
         currentDeviceId = DeviceIdentityService.persistentDeviceId()
     }
 
+    func clearLocalState(userId: String?) {
+        devices = []
+        approvalState = .unknown
+        message = nil
+        hasError = false
+        isLoading = false
+        registeredFallback = nil
+        sessionRegisterFingerprint = nil
+        if let userId, !userId.isEmpty {
+            DeviceOfflineCache.clear(userId: userId)
+        }
+    }
+
     /// Flutter `loadLinkedDevices` — GET, auto-register if this phone missing, GET again.
     func loadLinkedDevices() async {
         isLoading = true
