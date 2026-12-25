@@ -95,14 +95,21 @@ struct ApplyLeaveSheet: View {
         }
         .fileImporter(
             isPresented: $showDocImporter,
-            allowedContentTypes: [.pdf, .image, .plainText, .data],
+            allowedContentTypes: [
+                .pdf, .image, .jpeg, .png, .heic, .webP,
+                UTType(filenameExtension: "doc") ?? .data,
+                UTType(filenameExtension: "docx") ?? .data,
+            ],
             allowsMultipleSelection: false
         ) { result in
             if case .success(let urls) = result, let url = urls.first {
                 let accessed = url.startAccessingSecurityScopedResource()
                 defer { if accessed { url.stopAccessingSecurityScopedResource() } }
-                documentName = url.lastPathComponent
-                documentData = try? Data(contentsOf: url)
+                if let raw = try? Data(contentsOf: url) {
+                    let compressed = LeaveDocumentCompressor.compress(raw, fileName: url.lastPathComponent)
+                    documentName = compressed.fileName
+                    documentData = compressed.bytes
+                }
             }
         }
     }

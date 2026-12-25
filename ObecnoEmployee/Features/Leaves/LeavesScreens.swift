@@ -778,6 +778,16 @@ struct HolidaysCalendarScreen: View {
         }
         .padding(20)
         .appSheetCard(radius: 18)
+        .gesture(
+            DragGesture(minimumDistance: 24)
+                .onEnded { value in
+                    let delta = HolidaysCalendarSwipe.monthDelta(
+                        primaryVelocity: Double(value.velocity.width)
+                    )
+                    guard delta != 0 else { return }
+                    month = Calendar.current.date(byAdding: .month, value: delta, to: month) ?? month
+                }
+        )
     }
 
     private var legendRow: some View {

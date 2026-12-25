@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 import UIKit
 
@@ -8,6 +9,12 @@ struct ClockScreen: View {
     @State private var showAddAttendance = false
     @State private var entrance = false
     @State private var toastTask: Task<Void, Never>?
+    @State private var permissionPollTask: Task<Void, Never>?
+    @State private var statusSyncTask: Task<Void, Never>?
+    @State private var permissionAlert: String?
+    @State private var punchPermissionDeniedMessage: String?
+    @State private var lastPermissionSnapshot: String?
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         let clock = env.clock
@@ -94,13 +101,6 @@ struct ClockScreen: View {
                         }
                     }
 
-                    if clock.deadLetterCount > 0 {
-                        AppText.caption(
-                            "\(clock.deadLetterCount) punch(es) need attention",
-                            color: ObecnoColors.danger
-                        )
-                        .padding(.top, 8)
-                    }
                 }
                 .padding(.horizontal, ObecnoPage.horizontal)
                 .padding(.top, 8)
@@ -128,14 +128,48 @@ struct ClockScreen: View {
                 entrance = true
             }
             if let userId = env.auth.user?.id {
+                await clock.hydrateTodayFromServer()
                 await env.leaves.ensureLoaded(userId: userId)
             }
             await clock.refreshGeofence(
                 office: office,
                 allOffices: env.auth.user?.locations ?? []
             )
+            startClockMonitors()
+            await recheckClockPermissions()
         }
-        .onDisappear { clock.stop() }
+        .onDisappear {
+            clock.stop()
+            stopClockMonitors()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task {
+                    await recheckClockPermissions()
+                    await clock.hydrateTodayFromServer()
+                }
+            }
+        }
+        .alert(permissionAlert ?? "", isPresented: Binding(
+            get: { permissionAlert != nil },
+            set: { if !$0 { permissionAlert = nil } }
+        )) {
+            Button("OK", role: .cancel) { permissionAlert = nil }
+        }
+        .alert("Permission Required", isPresented: Binding(
+            get: { punchPermissionDeniedMessage != nil },
+            set: { if !$0 { punchPermissionDeniedMessage = nil } }
+        )) {
+            Button("Later", role: .cancel) { punchPermissionDeniedMessage = nil }
+            Button("Open Settings") {
+                punchPermissionDeniedMessage = nil
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+        } message: {
+            Text(punchPermissionDeniedMessage ?? "")
+        }
         .onChange(of: clock.toastEvent) { _, newValue in
             guard newValue != .none else { return }
             toastTask?.cancel()
@@ -249,18 +283,15 @@ struct ClockScreen: View {
             color: config.color,
             uiColor: config.uiColor,
             isOnBreak: clock.sessionState == .onBreak,
-            isLoading: clock.isSubmitting,
+            isLoading: clock.showsButtonLoader,
             enabled: clock.canInteract,
-            showBreakBadge: config.showBreak && clock.canInteract,
+            showBreakBadge: config.showBreak,
             pendingTitle: nextMain.title,
             pendingColor: nextMain.color,
             pendingUIColor: nextMain.uiColor,
             pendingIsOnBreak: nextMain.title == "End Break",
             onBreakTap: {
-                var txn = Transaction()
-                txn.disablesAnimations = true
-                txn.animation = nil
-                withTransaction(txn) {
+                punchAfterPermissions(clock: clock) {
                     clock.startBreak(office: liveOffice)
                 }
             },
@@ -273,12 +304,16 @@ struct ClockScreen: View {
             var txn = Transaction()
             txn.disablesAnimations = true
             txn.animation = nil
-            withTransaction(txn) {
-                switch clock.sessionState {
-                case .idle: clock.checkIn(office: liveOffice)
-                case .checkedIn: clock.checkOut(office: liveOffice)
-                case .onBreak: clock.endBreak(office: liveOffice)
+            return punchAfterPermissions(clock: clock) {
+                var punched = false
+                withTransaction(txn) {
+                    switch clock.sessionState {
+                    case .idle: punched = clock.checkIn(office: liveOffice)
+                    case .checkedIn: punched = clock.checkOut(office: liveOffice)
+                    case .onBreak: punched = clock.endBreak(office: liveOffice)
+                    }
                 }
+                return punched
             }
         }
     }
@@ -564,6 +599,89 @@ struct ClockScreen: View {
             }
         }
         return oldestFirst.first(where: { $0.action == action })?.location
+    }
+
+    /// Keep the existing sync punch when location + motion are already granted.
+    /// If a grant is missing: never asked → system dialog; already denied → permission dialog again.
+    private func punchAfterPermissions(clock: ClockViewModel, punch: @escaping () -> Bool) -> Bool {
+        if clock.punchPermissionsReady {
+            return punch()
+        }
+        Task { @MainActor in
+            switch PunchPermissionGate.current() {
+            case .punch:
+                _ = punch()
+            case .requestSystem:
+                let ok = await clock.requestPunchPermissions()
+                if ok {
+                    _ = punch()
+                } else if PunchPermissionGate.current() == .showDeniedDialog {
+                    presentPunchPermissionDialog()
+                } else {
+                    clock.statusMessage = "Location and motion permissions are required to record attendance."
+                }
+            case .showDeniedDialog:
+                presentPunchPermissionDialog()
+            }
+        }
+        return false
+    }
+
+    private func presentPunchPermissionDialog() {
+        if !LocationService.shared.hasWhenInUse && LocationService.shared.cachedPoint == nil {
+            punchPermissionDeniedMessage = "Location permission is turned OFF"
+        } else if !MotionPermission.isGranted {
+            punchPermissionDeniedMessage = "Motion & Fitness permission is turned OFF"
+        } else {
+            punchPermissionDeniedMessage = "Location and motion permissions are required to record attendance."
+        }
+    }
+
+    private func startClockMonitors() {
+        permissionPollTask?.cancel()
+        statusSyncTask?.cancel()
+        permissionPollTask = Task { @MainActor in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64(ClockPollIntervals.permissionSeconds * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                await recheckClockPermissions()
+            }
+        }
+        statusSyncTask = Task { @MainActor in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64(ClockPollIntervals.statusSyncSeconds * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                await env.clock.hydrateTodayFromServer()
+            }
+        }
+    }
+
+    private func stopClockMonitors() {
+        permissionPollTask?.cancel()
+        permissionPollTask = nil
+        statusSyncTask?.cancel()
+        statusSyncTask = nil
+    }
+
+    private func recheckClockPermissions() async {
+        guard env.router.selectedTab == 0 else { return }
+        let location = LocationService.shared.hasWhenInUse
+        let motion = MotionPermission.isGranted
+        let gps = CLLocationManager.locationServicesEnabled()
+        let snapshot = "\(location)|\(motion)|\(gps)"
+        if snapshot == lastPermissionSnapshot { return }
+        lastPermissionSnapshot = snapshot
+        if !gps {
+            permissionAlert = "Turn on Location Services"
+            return
+        }
+        if !location {
+            permissionAlert = "Location permission is turned OFF"
+            return
+        }
+        if !motion {
+            permissionAlert = "Motion & Fitness permission is turned OFF"
+        }
     }
 }
 

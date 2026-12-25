@@ -128,6 +128,8 @@ final class ReminderSettingsViewModel {
     /// Latest punches used for punch-aware OS scheduling (Flutter plan).
     private var scheduleEvents: [ClockEvent] = []
     private var scheduleBreakStartedAt: Date?
+    private var boundUserId: String?
+    private let sqlite = ReminderOfflineStore.shared
 
     init() {
         for type in ReminderType.allCases {
@@ -143,6 +145,9 @@ final class ReminderSettingsViewModel {
         // Migrate legacy keys.
         migrateLegacyKeysIfNeeded()
         logs = Self.loadLogs(from: defaults)
+        if let userId = AppPreferences.shared.sessionUserId {
+            bind(userId: userId)
+        }
         NotificationCenter.default.addObserver(
             forName: .obecnoReminderDelivered,
             object: nil,
@@ -154,11 +159,44 @@ final class ReminderSettingsViewModel {
         }
     }
 
+    func bind(userId: String?) {
+        boundUserId = userId
+        guard let userId, !userId.isEmpty else { return }
+        let stored = sqlite.loadSettings(userId: userId)
+        if stored.isEmpty {
+            migrateUnscopedSettings(into: userId)
+        } else {
+            for type in ReminderType.allCases {
+                if let row = stored[type.storageKey] {
+                    enabled[type] = row.enabled
+                    if row.remindMinutes > 0 {
+                        durations[type] = row.remindMinutes
+                    }
+                }
+            }
+        }
+        let sqliteLogs = sqlite.loadLogs(userId: userId)
+        if !sqliteLogs.isEmpty {
+            let iso = ISO8601DateFormatter()
+            logs = sqliteLogs.compactMap { row in
+                guard let fired = iso.date(from: row.firedAt) else { return nil }
+                return ReminderLog(
+                    id: "\(row.type)-\(row.firedAt)",
+                    type: row.type,
+                    firedAt: fired,
+                    title: row.title,
+                    message: row.message
+                )
+            }
+        }
+    }
+
     func isEnabled(_ type: ReminderType) -> Bool { enabled[type] ?? type.defaultEnabled }
 
     func setEnabled(_ type: ReminderType, _ value: Bool) {
         enabled[type] = value
         defaults.set(value, forKey: enabledPrefix + type.storageKey)
+        persistSetting(type)
         persistAndSchedule()
     }
 
@@ -171,6 +209,7 @@ final class ReminderSettingsViewModel {
         let cal = Calendar.current
         defaults.set(cal.component(.hour, from: date), forKey: timeHourPrefix + type.storageKey)
         defaults.set(cal.component(.minute, from: date), forKey: timeMinutePrefix + type.storageKey)
+        persistSetting(type)
         persistAndSchedule()
     }
 
@@ -205,6 +244,7 @@ final class ReminderSettingsViewModel {
         let snapped = ReminderCopy.snapDuration(minutes)
         durations[type] = snapped
         defaults.set(snapped, forKey: durationPrefix + type.storageKey)
+        persistSetting(type)
         persistAndSchedule()
     }
 
@@ -223,6 +263,23 @@ final class ReminderSettingsViewModel {
 
     func persistAndSchedule() {
         Task { await scheduleNotifications() }
+    }
+
+    /// Flutter logout: cancel reminder notifications and drop this session's logs.
+    /// Reminder settings stay on device.
+    func clearLogsAndCancelNotifications() async {
+        logs = []
+        defaults.removeObject(forKey: logsKey)
+        sqlite.clearRuntimeKeepingSettings()
+        scheduleEvents = []
+        scheduleBreakStartedAt = nil
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        let stale = pending
+            .map(\.identifier)
+            .filter { $0.hasPrefix("reminder_") || $0.hasPrefix("obecno_rem_") }
+        center.removePendingNotificationRequests(withIdentifiers: stale)
+        center.removeDeliveredNotifications(withIdentifiers: stale)
     }
 
     /// Flutter: rebuild one-shot schedule after every punch / break.
@@ -413,6 +470,36 @@ final class ReminderSettingsViewModel {
     private func persistLogs() {
         if let data = try? JSONEncoder().encode(logs) {
             defaults.set(data, forKey: logsKey)
+        }
+        guard let userId = boundUserId, let last = logs.last else { return }
+        sqlite.saveLog(
+            userId: userId,
+            date: dayKey(last.firedAt),
+            type: last.type,
+            firedAt: ISO8601DateFormatter().string(from: last.firedAt),
+            title: last.title,
+            message: last.message
+        )
+    }
+
+    private func persistSetting(_ type: ReminderType) {
+        guard let userId = boundUserId else { return }
+        sqlite.saveSetting(
+            userId: userId,
+            type: type.storageKey,
+            enabled: isEnabled(type),
+            remindMinutes: durationMinutes(for: type)
+        )
+    }
+
+    private func migrateUnscopedSettings(into userId: String) {
+        for type in ReminderType.allCases {
+            sqlite.saveSetting(
+                userId: userId,
+                type: type.storageKey,
+                enabled: isEnabled(type),
+                remindMinutes: durationMinutes(for: type)
+            )
         }
     }
 

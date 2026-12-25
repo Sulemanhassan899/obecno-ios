@@ -5,7 +5,6 @@ import Foundation
 final class SyncService {
     private let client: APIClient
     private let queue: AttendanceQueueStore
-    private let maxRetries = 5
 
     private(set) var isSyncing = false
     private(set) var lastSyncSucceeded: Bool?
@@ -39,13 +38,23 @@ final class SyncService {
                 queue.markSynced(id: item.id)
             } catch {
                 allOk = false
-                let retries = queue.recordFailure(id: item.id)
-                if retries >= maxRetries {
+                // Flutter dead-letters 409/auth immediately and keeps network failures pending.
+                if ClockPunchSyncPolicy.shouldDeadLetter(error) {
                     queue.markDeadLetter(id: item.id)
+                } else {
+                    _ = queue.recordFailure(id: item.id)
                 }
             }
         }
         lastSyncSucceeded = allOk
         onSynced?(allOk)
+    }
+
+    /// Flutter `retryDeadLetterItem` — helper only; no employee UI.
+    func retryDeadLetterItem(id: Int) async -> Bool {
+        guard let userId = userIdProvider(), !userId.isEmpty else { return false }
+        guard queue.retryDeadLetter(id: id, userId: userId) else { return false }
+        await syncPendingData()
+        return true
     }
 }

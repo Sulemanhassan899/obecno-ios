@@ -3,20 +3,27 @@ import Foundation
 actor AttendanceOfflineStore {
     static let shared = AttendanceOfflineStore()
     private let defaults = UserDefaults.standard
+    private let history = AttendanceHistoryStore.shared
 
     private func key(_ userId: String, yearMonth: String) -> String {
         "attendance_month_\(userId)_\(yearMonth)"
     }
 
     func load(userId: String, yearMonth: String) -> AttendanceMonthCache? {
-        guard let data = defaults.data(forKey: key(userId, yearMonth: yearMonth)) else { return nil }
-        return try? JSONDecoder().decode(AttendanceMonthCache.self, from: data)
+        if let cached = try? history.loadMonth(userId: userId, yearMonth: yearMonth) {
+            return cached
+        }
+        // One-time migrate the previous UserDefaults month blob into SQLite.
+        guard let data = defaults.data(forKey: key(userId, yearMonth: yearMonth)),
+              let decoded = try? JSONDecoder().decode(AttendanceMonthCache.self, from: data)
+        else { return nil }
+        try? history.saveMonth(userId: userId, yearMonth: yearMonth, days: decoded.days)
+        defaults.removeObject(forKey: key(userId, yearMonth: yearMonth))
+        return decoded
     }
 
     func save(_ cache: AttendanceMonthCache, userId: String) {
-        if let data = try? JSONEncoder().encode(cache) {
-            defaults.set(data, forKey: key(userId, yearMonth: cache.yearMonth))
-        }
+        try? history.saveMonth(userId: userId, yearMonth: cache.yearMonth, days: cache.days)
     }
 }
 
@@ -101,6 +108,19 @@ final class AttendanceViewModel {
         self.prefs = prefs
         self.yearMonth = Self.yearMonthString(from: now)
         loadEditRequests()
+    }
+
+    func resetForLogout() {
+        days = []
+        selectedDay = nil
+        errorMessage = nil
+        isLoading = false
+        editRequests = []
+        summaryFilter = nil
+        joiningYearMonth = nil
+        joiningDateISO = nil
+        yearMonth = Self.yearMonthString(from: Date())
+        UserDefaults.standard.removeObject(forKey: AppPreferenceKey.attendanceEditRequests)
     }
 
     func load(userId: String, mergeTodayEvents: [ClockEvent] = []) async {
@@ -574,6 +594,7 @@ final class AttendanceViewModel {
 
             var checkIns: [(time: String, location: String?)] = []
             var checkOuts: [(time: String, location: String?)] = []
+            var cachedEvents: [AttendanceCachedEvent] = []
 
             if let details = item["attendance_details"] as? [[String: Any]] {
                 for detail in details {
@@ -584,8 +605,14 @@ final class AttendanceViewModel {
                     switch eventKind(detail["type"]) {
                     case "check in", "checkin":
                         checkIns.append((time, loc))
+                        cachedEvents.append(AttendanceCachedEvent(type: "check_in", time: time, location: loc))
                     case "check out", "checkout":
                         checkOuts.append((time, loc))
+                        cachedEvents.append(AttendanceCachedEvent(type: "check_out", time: time, location: loc))
+                    case "break out", "breakout", "break start":
+                        cachedEvents.append(AttendanceCachedEvent(type: "break_start", time: time, location: loc))
+                    case "break in", "breakin", "break end":
+                        cachedEvents.append(AttendanceCachedEvent(type: "break_end", time: time, location: loc))
                     default:
                         break
                     }
@@ -623,7 +650,7 @@ final class AttendanceViewModel {
             if boolValue(item["is_holiday"]) { classification = .holiday }
             if boolValue(item["is_leave"]) { classification = .leave }
 
-            return AttendanceDay(
+            var day = AttendanceDay(
                 date: date,
                 classification: classification,
                 checkIn: firstIn?.time,
@@ -634,6 +661,13 @@ final class AttendanceViewModel {
                 leaveType: item["leave_type"] as? String,
                 note: (item["holiday_name"] as? String) ?? (item["note"] as? String)
             )
+            day.recordId = item["id"] as? Int ?? item["record_id"] as? Int
+            day.isEdited = boolValue(item["is_edited"]) || boolValue(item["edited"])
+            day.cachedEvents = cachedEvents.isEmpty ? nil : cachedEvents
+            if let breakSeconds = item["total_break_duration"] as? Int {
+                day.totalBreakSeconds = breakSeconds
+            }
+            return day
         }
     }
 
@@ -655,6 +689,10 @@ final class AttendanceViewModel {
             if day.workedMinutes != nil { merged.workedMinutes = day.workedMinutes }
             if day.leaveType != nil { merged.leaveType = day.leaveType }
             if day.note != nil { merged.note = day.note }
+            if day.recordId != nil { merged.recordId = day.recordId }
+            if day.isEdited != nil { merged.isEdited = day.isEdited }
+            if day.totalBreakSeconds != nil { merged.totalBreakSeconds = day.totalBreakSeconds }
+            if let events = day.cachedEvents, !events.isEmpty { merged.cachedEvents = events }
             // Prefer explicit leave/holiday from either source; punches win over blank calendar.
             if day.classification == .leave || day.classification == .holiday {
                 merged.classification = day.classification
@@ -731,9 +769,18 @@ final class AttendanceViewModel {
         let data = json["data"]
         if let arr = data as? [[String: Any]] { return arr }
         if let map = data as? [String: Any] {
+            var merged: [[String: Any]] = []
+            var seen = Set<String>()
             for key in ["history", "attendances", "records", "days", "today", "today_attendance"] {
-                if let arr = map[key] as? [[String: Any]] { return arr }
+                guard let arr = map[key] as? [[String: Any]] else { continue }
+                for item in arr {
+                    let date = extractDateString(from: item) ?? UUID().uuidString
+                    if seen.insert(date).inserted {
+                        merged.append(item)
+                    }
+                }
             }
+            if !merged.isEmpty { return merged }
         }
         for key in ["history", "attendances", "records", "days"] {
             if let arr = json[key] as? [[String: Any]] { return arr }

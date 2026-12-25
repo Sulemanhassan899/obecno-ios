@@ -62,7 +62,7 @@ struct RootView: View {
                 EnablePermissionsScreen()
             case .youveJoined:
                 YouveJoinedScreen(companyName: env.join.activeCompanyName ?? "Your company") {
-                    env.router.routeAfterLogin()
+                    Task { await env.routeAfterLoginPreparingPermissions() }
                 }
             case .deviceBlocked:
                 DeviceBlockedScreen()
@@ -95,7 +95,10 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             env.trustedTime.captureAppOpen()
-            Task { await env.sync.syncPendingData() }
+            Task {
+                await env.auth.refreshWorkspace()
+                await env.sync.syncPendingData()
+            }
             // Warm resume: apply staged notification tap once tabs are up.
             if env.auth.isAuthenticated, env.router.root == .employeeTabs {
                 AlertNavigation.applyPendingIfNeeded(router: env.router, isReady: true)

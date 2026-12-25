@@ -18,6 +18,9 @@ final class AppEnvironment {
     let join: JoinInviteViewModel
     let smartAttendance: SmartAttendanceService
     let profile: ProfileViewModel
+    private(set) var unregisteredDeviceToast: String?
+    private var unregisteredToastShown = false
+    private var devicePollTask: Task<Void, Never>?
 
     init() {
         let trusted = EmployeeTrustedTime()
@@ -65,6 +68,13 @@ final class AppEnvironment {
         }
         #endif
 
+        auth.onWillLogout = { [weak self] userId in
+            await self?.clearEmployeeSession(userId: userId)
+        }
+
+        APIClient.shared.onRefresh = { [weak auth] in
+            await auth?.refreshSession() ?? false
+        }
         APIClient.shared.onUnauthorized = { [weak auth] in
             await auth?.handleUnauthorized()
         }
@@ -110,7 +120,9 @@ final class AppEnvironment {
         await auth.bootstrapFromStorage()
         if auth.isAuthenticated, let userId = auth.user?.id {
             trustedTime.ensureLogin(userId: userId, createIfMissing: false)
+            reminders.bind(userId: userId)
             wireReminderAlerts()
+            Task { await LegalCacheStore.preload() }
             // Background warm-up — do not block splash / login first frame.
             Task { @MainActor in
                 await devices.refreshAndRegister()
@@ -228,11 +240,94 @@ final class AppEnvironment {
     }
 
     func handleOpenURL(_ url: URL) {
+        guard JoinDeepLink.isJoinURL(url) else { return }
+        if JoinDeepLink.isDownloadURL(url) {
+            router.root = JoinDeepLink.routeAfterDownload(isAuthenticated: auth.isAuthenticated)
+            router.path = []
+            return
+        }
         join.handleIncomingURL(url)
         if let company = join.activeCompanyName {
             router.root = .youveJoined
             router.path = []
             _ = company
         }
+    }
+
+    func markPermissionsSetupIfOsReady() async {
+        guard auth.isAuthenticated else { return }
+        guard !AppPreferences.shared.permissionsSetupCompleted else { return }
+        if await PermissionGate.osFirstLoginReady() {
+            AppPreferences.shared.permissionsSetupCompleted = true
+        }
+    }
+
+    func routeAfterLoginPreparingPermissions() async {
+        await markPermissionsSetupIfOsReady()
+        router.routeAfterLogin()
+        await maybeToastUnregisteredDevice(source: "LOGIN")
+    }
+
+    func maybeToastUnregisteredDevice(source: String) async {
+        guard auth.isAuthenticated, !auth.isLocalInviteSession else { return }
+        await devices.refreshAndRegister()
+        let deviceName = devices.devices.first(where: \.isCurrent)?.name
+            ?? devices.devices.first?.name
+            ?? "This device"
+        alerts.observeDeviceStatus(devices.approvalState, deviceName: deviceName)
+        if devices.approvalState == .blocked {
+            router.root = .deviceBlocked
+            return
+        }
+        guard UnregisteredDeviceAlert.shouldToast(source: source, state: devices.approvalState) else { return }
+        guard !unregisteredToastShown else { return }
+        unregisteredToastShown = true
+        unregisteredDeviceToast = UnregisteredDeviceAlert.message
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            unregisteredDeviceToast = nil
+        }
+    }
+
+    func startDeviceStatusPolling() {
+        devicePollTask?.cancel()
+        devicePollTask = Task { @MainActor in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64(ClockPollIntervals.devicePollSeconds * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                guard auth.isAuthenticated, !auth.isLocalInviteSession else { continue }
+                guard router.root == .employeeTabs || router.root == .enablePermissions else { continue }
+                await devices.refreshDevices()
+                if devices.approvalState == .blocked {
+                    router.root = .deviceBlocked
+                }
+            }
+        }
+    }
+
+    func stopDeviceStatusPolling() {
+        devicePollTask?.cancel()
+        devicePollTask = nil
+    }
+
+    func clearEmployeeSession(userId: String?) async {
+        stopDeviceStatusPolling()
+        unregisteredToastShown = false
+        unregisteredDeviceToast = nil
+        await sync.syncPendingData()
+        clock.resetForLogout()
+        attendance.resetForLogout()
+        if let userId, !userId.isEmpty {
+            await leaves.clearLocal(userId: userId)
+        } else {
+            await leaves.clearLocal(userId: "")
+        }
+        alerts.resetForLogout()
+        await reminders.clearLogsAndCancelNotifications()
+        profile.resetForLogout()
+        devices.clearLocalState(userId: userId)
+        trustedTime.clear()
+        EmployeeSessionCleanup.wipePersistence(userId: userId)
+        router.selectedTab = 0
     }
 }

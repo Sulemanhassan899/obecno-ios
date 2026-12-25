@@ -63,6 +63,18 @@ struct EmployeeTabView: View {
                     .padding(.bottom, (showTabBar ? metrics.barHeight : 0) + 24)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+
+            if let deviceToast = env.unregisteredDeviceToast {
+                Text(deviceToast)
+                    .font(ObecnoFont.poppins(14, weight: .medium))
+                    .foregroundStyle(ObecnoColors.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(ObecnoColors.black))
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, (showTabBar ? metrics.barHeight : 0) + 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
         .animation(.easeInOut(duration: 0.2), value: showTabBar)
         .animation(.easeInOut(duration: 0.2), value: showOfflineBanner)
@@ -103,6 +115,10 @@ struct EmployeeTabView: View {
                 env.alerts.syncLeaveAlerts(from: env.leaves.requests, notify: true)
                 env.startLeaveAlertPolling(userId: userId)
             }
+            env.startDeviceStatusPolling()
+        }
+        .onDisappear {
+            env.stopDeviceStatusPolling()
         }
         .onChange(of: env.router.selectedTab) { _, tab in
             mountedTabs.insert(tab)

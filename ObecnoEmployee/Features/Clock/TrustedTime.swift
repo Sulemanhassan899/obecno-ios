@@ -25,6 +25,10 @@ struct TrustedTimeState: Codable, Equatable {
     var appOpenAnchor: TimeAnchor?
     var appCloseAnchor: TimeAnchor?
     var endedByReboot: Bool
+    var appOpenAnchors: [TimeAnchor]? = nil
+    var appCloseAnchors: [TimeAnchor]? = nil
+    var lastObservedMonotonic: TimeInterval? = nil
+    var sessionActive: Bool? = nil
 }
 
 final class TrustedTimeStore {
@@ -97,18 +101,33 @@ final class EmployeeTrustedTime {
             let anchor = TimeAnchor(wallTime: wall.now(), monoTime: monotonic.now())
             state?.loginAnchor = anchor
             state?.appOpenAnchor = anchor
+            state?.appOpenAnchors = [anchor]
+            state?.sessionActive = true
+            persist()
+        } else if state?.loginAnchor != nil {
+            state?.sessionActive = true
             persist()
         }
     }
 
     func captureAppOpen() {
         detectRebootIfNeeded()
-        state?.appOpenAnchor = TimeAnchor(wallTime: wall.now(), monoTime: monotonic.now())
+        let anchor = TimeAnchor(wallTime: wall.now(), monoTime: monotonic.now())
+        state?.appOpenAnchor = anchor
+        var opens = state?.appOpenAnchors ?? []
+        opens.append(anchor)
+        if opens.count > 40 { opens.removeFirst(opens.count - 40) }
+        state?.appOpenAnchors = opens
         persist()
     }
 
     func captureAppClose() {
-        state?.appCloseAnchor = TimeAnchor(wallTime: wall.now(), monoTime: monotonic.now())
+        let anchor = TimeAnchor(wallTime: wall.now(), monoTime: monotonic.now())
+        state?.appCloseAnchor = anchor
+        var closes = state?.appCloseAnchors ?? []
+        closes.append(anchor)
+        if closes.count > 40 { closes.removeFirst(closes.count - 40) }
+        state?.appCloseAnchors = closes
         persist()
     }
 
@@ -118,6 +137,15 @@ final class EmployeeTrustedTime {
         guard let login = state?.loginAnchor else { return wall.now() }
         let elapsed = max(0, monotonic.now() - login.monoTime)
         return login.wallTime.addingTimeInterval(elapsed)
+    }
+
+    /// Flutter `clockChanged` — wall vs monotonic elapsed diverged by more than 2 minutes.
+    func clockChanged() -> Bool {
+        detectRebootIfNeeded()
+        guard let login = state?.loginAnchor else { return false }
+        let wallElapsed = wall.now().timeIntervalSince(login.wallTime)
+        let monoElapsed = max(0, monotonic.now() - login.monoTime)
+        return ClockChangeDetect.changed(wallElapsed: wallElapsed, monoElapsed: monoElapsed)
     }
 
     /// Flutter `EmployeeTrustedTime.displayNow` — face clock uses trusted time.
@@ -144,15 +172,19 @@ final class EmployeeTrustedTime {
         guard let login = state?.loginAnchor else { return }
         // If uptime is less than elapsed since login mono, device likely rebooted.
         let uptime = monotonic.now()
-        if uptime + 1 < login.monoTime {
+        let lastObserved = state?.lastObservedMonotonic
+        if uptime + 1 < login.monoTime || (lastObserved != nil && uptime + 1 < lastObserved!) {
             state?.endedByReboot = true
+            state?.sessionActive = false
             persist()
             onRebootSessionEnded?("Session ended after device restart. Please sign in again.")
         }
     }
 
     private func persist() {
-        guard let state else { return }
-        store.save(state)
+        guard var current = state else { return }
+        current.lastObservedMonotonic = monotonic.now()
+        state = current
+        store.save(current)
     }
 }

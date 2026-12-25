@@ -131,6 +131,11 @@ struct EnablePermissionsScreen: View {
                                 title: "Notifications",
                                 subtitle: "Never miss a check-in or check-out"
                             )
+                            permissionTile(
+                                icon: ObecnoAsset.locationPin,
+                                title: "Motion & Fitness",
+                                subtitle: "Improves location accuracy for check-in"
+                            )
                         }
                         .padding(.top, 48)
                     }
@@ -259,9 +264,19 @@ struct EnablePermissionsScreen: View {
             try? await Task.sleep(nanoseconds: 400_000_000)
         }
 
+        if !MotionPermission.isGranted {
+            _ = await MotionPermission.request()
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+
+        // Always after core dialogs so Notifications / Motion are not hidden.
+        if isLocationGranted() {
+            await LocationService.shared.requestAlwaysAsync()
+        }
+
         if navigatingAway { return }
 
-        if isLocationGranted() {
+        if await shouldGoHome() {
             await finishAndGoHome()
             return
         }
@@ -273,7 +288,7 @@ struct EnablePermissionsScreen: View {
             showOpenSettingsAlert = true
             return
         }
-        if isLocationGranted() {
+        if await shouldGoHome() {
             await finishAndGoHome()
         }
     }
@@ -290,7 +305,11 @@ struct EnablePermissionsScreen: View {
     }
 
     private func shouldGoHome() async -> Bool {
-        isLocationGranted()
+        PermissionGate.firstLoginReady(
+            location: isLocationGranted(),
+            notifications: await isNotificationsGranted(),
+            motion: MotionPermission.isGranted
+        )
     }
 
     private func isLocationGranted() -> Bool {

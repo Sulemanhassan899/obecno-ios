@@ -625,12 +625,12 @@ struct CheckInButton: View {
     var pendingColor: Color? = nil
     var pendingUIColor: UIColor? = nil
     var pendingIsOnBreak: Bool? = nil
-    var onBreakTap: (() -> Void)? = nil
+    var onBreakTap: (() -> Bool)? = nil
     var breakPendingTitle: String? = nil
     var breakPendingColor: Color? = nil
     var breakPendingUIColor: UIColor? = nil
     var isActive: Bool = true
-    let action: () -> Void
+    let action: () -> Bool
 
     @State private var flashTitle: String?
     @State private var flashColor: Color?
@@ -645,8 +645,12 @@ struct CheckInButton: View {
 
     var body: some View {
         let rippleSize = size + 40
-        let box = rippleSize + 40
-        let badge = size * 0.32
+        let box = CheckInButtonLayout.stackSize(size: size)
+        let badge = CheckInButtonLayout.badgeSize(size: size)
+        let badgeInset = CheckInButtonLayout.badgeInset(size: size)
+        // Flutter `Stack(clipBehavior: Clip.none)`: ripple, punch circle, then
+        // Break `Positioned`. Keep the badge in this stack so it appears when
+        // Check In flips to Check Out (a trailing overlay stayed empty).
         ZStack {
             WaterRippleEffect(
                 color: shownColor,
@@ -667,7 +671,9 @@ struct CheckInButton: View {
                     uiColor: pendingUIColor,
                     onBreak: pendingIsOnBreak
                 )
-                action()
+                // Failed punches must drop the Check Out flash. Otherwise the
+                // circle looks checked in while session stays idle and Break hides.
+                if !action() { clearFlash() }
             } label: {
                 ZStack {
                     SnapFillCircle(uiColor: shownUIColor)
@@ -704,7 +710,7 @@ struct CheckInButton: View {
                         uiColor: breakPendingUIColor,
                         onBreak: true
                     )
-                    onBreakTap?()
+                    if onBreakTap?() != true { clearFlash() }
                 } label: {
                     VStack(spacing: 2) {
                         ObecnoImage(name: ObecnoAsset.mugHot, height: 26, width: 26)
@@ -715,7 +721,12 @@ struct CheckInButton: View {
                     .shadow(color: breakBadgeColor.opacity(0.4), radius: 6, x: 0, y: 2)
                 }
                 .buttonStyle(PunchPressButtonStyle())
-                .offset(x: size * 0.38, y: size * 0.38)
+                .accessibilityLabel(breakBadgeText)
+                // Flutter `Positioned` is relative to the size+80 stack, not the
+                // ripple canvas (`size * 1.6`). Pin the badge to that stack.
+                .padding(.trailing, badgeInset)
+                .padding(.bottom, badgeInset)
+                .frame(width: box, height: box, alignment: .bottomTrailing)
             }
         }
         .frame(width: box, height: box)
@@ -735,6 +746,13 @@ struct CheckInButton: View {
                 flashOnBreak = nil
             }
         }
+    }
+
+    private func clearFlash() {
+        flashTitle = nil
+        flashColor = nil
+        flashUIColor = nil
+        flashOnBreak = nil
     }
 
     private func applyFlash(title: String?, color: Color?, uiColor: UIColor?, onBreak: Bool?) {

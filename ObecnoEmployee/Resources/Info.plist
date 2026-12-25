@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
@@ -33,7 +33,18 @@
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Obecno uses your location to verify you are at the office when checking in or out.</string>
+	<string>Obecno uses your location for office-based check-ins and attendance reminders.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Obecno uses your location for office-based check-ins and attendance reminders.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Obecno uses your location for office-based check-ins and attendance reminders.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Obecno uses motion and fitness data to improve location accuracy for check-in.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>fetch</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Obecno needs camera access so you can update your profile photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -55,7 +66,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.obecno.employee</string>
+			<string>com.obecno.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>obecno</string>

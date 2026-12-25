@@ -201,6 +201,16 @@ final class ProfileViewModel {
         self.client = client
     }
 
+    func resetForLogout() {
+        profile = nil
+        photoImage = nil
+        permissions = []
+        message = nil
+        isLoading = false
+        isUploadingPhoto = false
+        photoVersion = 0
+    }
+
     func load(userId: String, fallbackUser: AuthUser?) async {
         isLoading = true
         defer { isLoading = false }
@@ -368,7 +378,7 @@ final class ProfileViewModel {
 
 /// Flutter `ProfileImageCompressor` — resize + JPEG quality for upload.
 enum ProfileImageCompressor {
-    static func compress(_ data: Data, maxSide: CGFloat = 1600, quality: CGFloat = 0.85) -> Data? {
+    static func compress(_ data: Data, maxSide: CGFloat = 1024, quality: CGFloat = 0.70) -> Data? {
         guard let image = UIImage(data: data) else { return data }
         let size = image.size
         let longest = max(size.width, size.height)
@@ -378,6 +388,7 @@ enum ProfileImageCompressor {
         let resized = renderer.image { _ in
             image.draw(in: CGRect(origin: .zero, size: target))
         }
-        return resized.jpegData(compressionQuality: quality) ?? data
+        guard let jpeg = resized.jpegData(compressionQuality: quality) else { return data }
+        return jpeg.count < data.count ? jpeg : data
     }
 }

@@ -179,6 +179,27 @@ final class AttendanceQueueStore {
         exec("UPDATE attendance_queue SET is_dead_letter = 1 WHERE id = \(id);")
     }
 
+    /// Flutter `retryDeadLetter` — same user, still dead-lettered.
+    @discardableResult
+    func retryDeadLetter(id: Int, userId: String) -> Bool {
+        let sql = """
+        UPDATE attendance_queue
+        SET is_dead_letter = 0, retry_count = 0
+        WHERE id = ? AND user_id = ? AND is_dead_letter = 1;
+        """
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return false }
+        defer { sqlite3_finalize(stmt) }
+        sqlite3_bind_int(stmt, 1, Int32(id))
+        bindText(stmt, 2, userId)
+        guard sqlite3_step(stmt) == SQLITE_DONE else { return false }
+        return sqlite3_changes(db) > 0
+    }
+
+    func clearAll() {
+        exec("DELETE FROM attendance_queue;")
+    }
+
     func deadLetterCount(userId: String?) -> Int {
         let sql = """
         SELECT COUNT(*) FROM attendance_queue
